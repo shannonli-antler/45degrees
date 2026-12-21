@@ -297,8 +297,11 @@
    ×1.25 from its outer corner (as in the Figma variants) and swaps the bio.
    Positions are % of the 637×668 Figma frame, so it scales with its column.
    -------------------------------------------------------------------------- */
-.team { display: grid; grid-template-columns: minmax(0, 637fr) minmax(0, 321fr); gap: var(--space-manual-12); align-items: center; }
+.team { display: grid; grid-template-columns: minmax(0, 637fr) minmax(0, 321fr); gap: var(--space-manual-12); align-items: start; }
 .team__cluster { position: relative; aspect-ratio: 637 / 668; list-style: none; padding: 0; }
+/* A selected portrait grows 25% from its outer corner (about 8% of the cluster
+   width). Shift the group left by that much so it never covers the bio. */
+@media (min-width: 1024px) { .team__cluster { translate: -8% 0; } }
 .team__member { position: absolute; width: 31.7%; aspect-ratio: 1; }
 .team__btn {
   --cut: 18%;
@@ -319,13 +322,15 @@
 .team__member:nth-child(3) { left: 36.73%; top: 35.03%; --origin: 50% 50%; }
 .team__member:nth-child(4) { left: 68.29%; top: 4.79%;  --origin: 0 100%; }
 .team__member:nth-child(5) { left: 68.29%; top: 57.49%; --origin: 0 0; }
-.team__bio { display: flex; flex-direction: column; gap: var(--space-manual-6); }
+/* Every member's bio is rendered into the same grid cell; only the selected one is
+   visible. The box is as tall as the longest bio, so switching never shifts the page. */
+.team__bio { display: grid; align-self: start; }
+.team__bio > * { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--space-manual-6); }
+.team__bio-sizer { visibility: hidden; }
 .team__name { font-size: var(--type-scale-h3); }
 .team__role { font-size: var(--type-scale-body-sm); line-height: 1.2; margin-top: var(--space-manual-2); }
 .team__text { font-size: var(--type-scale-body); line-height: 1.3; letter-spacing: -0.01em; }
 .team__text p + p { margin-top: 1em; }
-.team__text[data-clamped="true"] { display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
-.team__more { align-self: flex-start; font-size: var(--type-scale-body-sm); text-decoration: underline; text-underline-offset: 0.15em; min-height: 44px; }
 @media (max-width: 1023px) {
   .team { grid-template-columns: minmax(0, 1fr); gap: var(--space-manual-10); }
   .team__cluster { max-width: 520px; width: 100%; }

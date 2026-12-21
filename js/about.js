@@ -1,5 +1,5 @@
 /* 45 Degrees — About page: team explorer.
-   Order matches the Figma constellation (Member 1…5). Portraits and bios are
+   Order matches the Figma constellation (Member 1…5). Bios always show in full. Portraits and bios are
    design placeholders: every member uses the same sample portrait, and only
    Scott J. Friedman's bio has been written. Swap in real data here. */
 {
@@ -28,33 +28,26 @@
     </button></li>`).join('');
   const buttons = [...list.querySelectorAll('.team__btn')];
 
-  const show = (i, announce) => {
-    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-    const m = TEAM[i];
-    bio.setAttribute('aria-live', announce ? 'polite' : 'off');
-    bio.innerHTML = `<div>
+  // Full bio, never truncated.
+  const card = (m) => `<div>
         <h3 class="t-h3 team__name">${esc(m.name)}</h3>
         <p class="team__role">${esc(m.role)}</p>
       </div>
-      <div class="team__text" id="team-bio-text" data-clamped="true">${m.bio.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-      <button class="team__more" type="button" aria-expanded="false" aria-controls="team-bio-text" hidden>Read full bio</button>
+      <div class="team__text">${m.bio.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
       ${m.bio === TBD ? '<p class="t-caption c-tertiary">Sample: portrait and bio are placeholders from the design.</p>' : ''}`;
-    const text = bio.querySelector('.team__text');
-    const more = bio.querySelector('.team__more');
-    // Only offer "Read full bio" when the text is actually clamped.
-    requestAnimationFrame(() => {
-      if (text.scrollHeight > text.clientHeight + 2) more.hidden = false;
-      else text.dataset.clamped = 'false';
-    });
-    more.addEventListener('click', () => {
-      const open = text.dataset.clamped === 'true';
-      text.dataset.clamped = String(!open);
-      more.setAttribute('aria-expanded', String(open));
-      more.textContent = open ? 'Show less' : 'Read full bio';
-    });
+
+  // Hidden copies of every bio share the visible bio's grid cell, so the box is always
+  // as tall as the longest one and the page doesn't shift when the selection changes.
+  bio.innerHTML = `<div class="team__bio-current" aria-live="off"></div>`
+    + TEAM.map((m) => `<div class="team__bio-sizer" aria-hidden="true">${card(m)}</div>`).join('');
+  const current = bio.querySelector('.team__bio-current');
+
+  const show = (i) => {
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    current.innerHTML = card(TEAM[i]);
   };
 
-  buttons.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
+  buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
   // Arrow keys move between portraits (roving within the group).
   list.addEventListener('keydown', (e) => {
     const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
@@ -64,7 +57,9 @@
     e.preventDefault();
     const n = (i + k + buttons.length) % buttons.length;
     buttons[n].focus();
-    show(n, true);
+    show(n);
   });
-  show(DEFAULT, false);
+  show(DEFAULT);
+  // Announce changes only after the first render (a live region must exist before it updates).
+  requestAnimationFrame(() => current.setAttribute('aria-live', 'polite'));
 }

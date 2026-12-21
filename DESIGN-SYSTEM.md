@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.5 · Draft · December 2026
+> **Status:** v0.6 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -237,7 +237,7 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 | Pattern stamp / strip | 45D-xxxx | `.pattern`, `.pattern-strip` | none | `alt=""` and `data-pattern-id` |
 | Index tag | Tag (Founding Principles) | `.index-tag` | none | Decorative number (`aria-hidden`). The heading carries "Principle N:" for screen readers. Cirrus fill with the 45° cut. |
 | Activity | Wider work › Activities | `.activity` | none | Art is decorative; label is an `<h3>` |
-| Team explorer | Team grid (Active=1…5) | `.team`, `.team__btn`, `.team__bio` | inactive 30% / hover 60% / selected 100% scaled ×1.25 from its outer corner | Portraits are toggle buttons (`aria-pressed`) named "Name, Role". Arrow keys move between them. The bio region is `aria-live`. Long bios clamp to 8 lines with a "Read full bio" toggle (`aria-expanded`); the design truncated with an ellipsis and no way to read on. |
+| Team explorer | Team grid (Active=1…5) | `.team`, `.team__btn`, `.team__bio` | inactive 30% / hover 60% / selected 100% scaled ×1.25 from its outer corner | Portraits are toggle buttons (`aria-pressed`) named "Name, Role". Arrow keys move between them. The bio region is `aria-live`. Bios always show in full (no truncation). Every bio is rendered hidden in the same grid cell, so the bio box is as tall as the longest one and switching members never shifts the page. On desktop the portrait group sits 8% left so a selected portrait never covers the bio. |
 
 **Component rules**
 - A component owns its own spacing *inside*. The layout owns spacing *between* components.
@@ -391,6 +391,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.6 | 2026-12-20 | About: "Ever upwards" stair built from two auto columns so "upwards" starts exactly where "Ever" ends. Team explorer: portrait group shifted left on desktop so the selected portrait clears the bio; bios always show in full ("Read full bio" removed); bio box keeps one height for every member. |
 | 0.5 | 2026-12-20 | About intro fits the first screen: the line art scales with the viewport so the headline and full manifesto show on landing (§7.3). |
 | 0.4 | 2026-12-20 | Lenis smooth scrolling on all pages (§4): script tag before `js/site.js`, Lenis rules in `css/base.css`, anchor handling with nav offset, off under reduced motion, `data-lenis-prevent` on the Publication sidebar. |
 | 0.3 | 2026-12-20 | **Breaking:** aligned with the Red Antler Starter System. Dark mode moves from `data-color-mode="dark"` to `data-theme="dark"` (plus `data-theme="light"`). The default brand also answers to `data-brand="brand-1"`. Mobile breakpoint moves from < 640 to < 768, so 640–767px now gets the mobile layout. Token build (`scripts/build-tokens.py`) updated and `css/tokens.css` regenerated. Fix: `data-brand="brand-2"` didn't change `interactive/primary` because unchanged aliases such as `role/primary` weren't re-declared; the Brand 2 block now emits every variable. |
