@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>45 Degrees — Web preview</title>
+  <meta name="claude:search" content="Preview hub for the 45 Degrees website build: links to the About page, the Institute (news) page and the Publication white paper template, plus a compact reference of the brand tokens in use (colour palette, type hierarchy, buttons). Built from Figma designs and brand guidelines.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <style>
+    .hub { padding-block: var(--space-section-md) var(--space-section-xl); }
+    .hub__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-manual-16); align-items: end; padding-bottom: var(--space-manual-16); }
+    .hub__pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-gap-3xl); }
+    .hub__card { position: relative; display: flex; flex-direction: column; gap: var(--space-manual-5); }
+    .hub__thumb { aspect-ratio: 16 / 10; background: var(--background-surface); overflow: hidden; }
+    .hub__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+    .hub__card:hover img { transform: scale(1.02); }
+    .hub__card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+    .hub__card a::after { content: ""; position: absolute; inset: 0; }
+    .hub__card a { text-decoration: none; }
+    .hub__card a:focus-visible { outline: none; }
+    .hub__card:has(a:focus-visible) { outline: var(--focus-ring); outline-offset: 6px; }
+    .sys { background: var(--background-surface); padding-block: var(--space-section-lg); }
+    .sys__grid { display: grid; grid-template-columns: var(--layout-column-min) minmax(0, 1fr); gap: var(--space-manual-16); }
+    .sys__row + .sys__row { margin-top: var(--space-manual-16); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-manual-2); }
+    .swatch { padding: var(--space-manual-4); min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; font-size: var(--type-scale-body-sm); }
+    .swatch code { font-family: var(--type-family-code); font-size: var(--type-scale-caption); }
+    .ramp { display: flex; flex-direction: column; gap: var(--space-manual-6); }
+    .ramp > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--space-manual-5); align-items: baseline; border-top: 1px solid var(--border-default); padding-top: var(--space-manual-5); }
+    .ramp code { font-family: var(--type-family-code); font-size: var(--type-scale-caption); color: var(--text-secondary); }
+    @media (max-width: 1023px) {
+      .hub__intro, .hub__pages, .sys__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-manual-8); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav" data-nav>
+    <div class="container site-nav__bar">
+      <a class="site-nav__logo" href="index.html" aria-label="45 Degrees home"><img src="assets/brand/logo-nav.svg" alt="" width="108" height="24"></a>
+      <span class="t-caption c-tertiary">Web preview · Dec 2026</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hub">
+      <div class="hub__intro">
+        <h1 class="t-display">Latest: About, News &amp; Publication</h1>
+        <p class="t-body-lg c-body">Desktop-first builds of the Figma pages, on one shared token and component system. Both pages are responsive down to mobile.</p>
+      </div>
+      <div class="hub__pages">
+        <article class="hub__card">
+          <div class="hub__thumb"><img src="assets/img/ant-linework.png" alt="" width="593" height="593" style="object-fit: contain; background: var(--background-canvas);"></div>
+          <p class="t-caption c-tertiary">Page · About</p>
+          <h2 class="t-h2"><a href="about.html">About</a></h2>
+          <p class="t-body c-secondary">Manifesto, founding principles, wider work and an interactive team explorer.</p>
+        </article>
+        <article class="hub__card">
+          <div class="hub__thumb"><img src="assets/img/featured-ant.png" alt="" width="740" height="440"></div>
+          <p class="t-caption c-tertiary">Page · News</p>
+          <h2 class="t-h2"><a href="news.html">Institute</a></h2>
+          <p class="t-body c-secondary">Featured story, filterable article grid with load more, press list, footer.</p>
+        </article>
+        <article class="hub__card">
+          <div class="hub__thumb"><img src="assets/patterns/45D-160E-SMQN.png" alt="" width="447" height="600"></div>
+          <p class="t-caption c-tertiary">Template · Publication</p>
+          <h2 class="t-h2"><a href="publication.html">White paper</a></h2>
+          <p class="t-body c-secondary">Sticky contents with scroll tracking, endnotes, summary, pull quote, stats and an interactive figure.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sys" aria-labelledby="sys-title">
+      <div class="container sys__grid">
+        <div>
+          <h2 id="sys-title" class="t-h2">System at a glance</h2>
+          <p class="t-body c-secondary" style="margin-top: var(--space-manual-5);">Rendered live from <code class="t-data">css/tokens.css</code>, which is generated from the Figma variables. Full rules are in DESIGN-SYSTEM.md.</p>
+        </div>
+        <div>
+          <div class="sys__row">
+            <p class="t-caption c-tertiary" style="margin-bottom: var(--space-manual-4);">COLOUR · PRIMARY</p>
+            <div class="swatches" data-swatches></div>
+          </div>
+          <div class="sys__row">
+            <p class="t-caption c-tertiary" style="margin-bottom: var(--space-manual-4);">TYPE · HIERARCHY</p>
+            <div class="ramp">
+              <div><code>h1 · serif</code><p class="t-h1">Creating a new angle on the market</p></div>
+              <div><code>h2 · serif</code><p class="t-h2">We study, invest, and share.</p></div>
+              <div><code>h3 · serif</code><p class="t-h3">What can ant colonies teach us about decision making?</p></div>
+              <div><code>body · sans</code><p class="t-body c-body">Many minds and powerful models give us unusual clarity and context. That lets us invest with a discipline built on consistency, over intensity.</p></div>
+              <div><code>data · mono</code><p class="t-data" style="font-size: 24px;">21.4% / $1.30B</p></div>
+              <div><code>buttons</code><div style="display:flex; gap: var(--space-manual-2); flex-wrap: wrap;"><a class="btn btn--primary" href="#main">Contact Us</a><a class="btn btn--secondary" href="#main">Read Now</a></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/site.js"></script>
+  <script>
+  {
+    const SW = [
+      ['White', '--palette-core-white', 'Core neutral'],
+      ['Pearl', '--palette-core-pearl', 'Page surface'],
+      ['Black', '--palette-core-black', 'Core neutral'],
+      ['Cirrus', '--palette-core-cirrus', 'Calm, structure'],
+      ['Pollen', '--palette-core-pollen', 'Marks what matters · sparingly'],
+    ];
+    const cs = getComputedStyle(document.documentElement);
+    document.querySelector('[data-swatches]').innerHTML = SW.map(([n, t, u]) => {
+      const hex = cs.getPropertyValue(t).trim();
+      const dark = n === 'Black';
+      return `<div class="swatch" style="background: var(${t}); color: ${dark ? 'var(--text-inverse)' : 'var(--text-primary)'}; box-shadow: inset 0 0 0 1px var(--border-subtle)"><span>${esc(n)}</span><span>${esc(u)}<br><code>${esc(hex)}</code></span></div>`;
+    }).join('');
+  }
+  </script>
+</body>
+</html>

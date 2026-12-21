@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Institute — 45 Degrees</title>
+  <meta name="claude:search" content="Desktop-first web build of the 45 Degrees Institute (news and publications) page: featured research article, filterable grid of insight, white paper and podcast cards with load more, a from-the-press list and the site footer. Built from the Figma design on a shared token system.">
+  <meta name="description" content="Research, insights and white papers from 45 Degrees, the institute uniting finance, science and AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+</head>
+<body class="page-news">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Component: Navigation -->
+  <header class="site-nav" data-nav>
+    <div class="container site-nav__bar">
+      <a class="site-nav__logo" href="index.html" aria-label="45 Degrees home">
+        <img src="assets/brand/logo-nav.svg" alt="" width="108" height="24">
+      </a>
+      <button class="btn btn--secondary btn--sm site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>Menu</button>
+      <nav id="site-menu" class="site-nav__links" aria-label="Primary">
+        <a class="site-nav__link" href="about.html">About</a>
+        <a class="site-nav__link" href="news.html" aria-current="page">Institute</a>
+        <a class="btn btn--secondary btn--sm" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Module: Featured -->
+    <section class="container featured" aria-labelledby="page-title">
+      <h1 id="page-title" class="t-h1 featured__title">Institute</h1>
+      <article class="featured__grid">
+        <div class="featured__media">
+          <img src="assets/img/featured-ant.png" alt="Woven illustration of an ant built from hundreds of coloured threads" width="740" height="440" fetchpriority="high">
+          <img class="featured__play" src="assets/icons/play.svg" alt="" width="72" height="72">
+        </div>
+        <div class="featured__text">
+          <div class="featured__meta">
+            <span class="tag">Featured</span>
+            <time class="t-body-sm c-secondary" datetime="2026-10-23">October 23, 2026</time>
+          </div>
+          <h2 class="t-h2 featured__headline">
+            <a class="featured__link" href="publication.html">What Ant Colonies Know About Making Decisions</a>
+          </h2>
+          <p class="t-body c-body">Ant colonies have run for more than 100 million years with no leader and no central plan, yet they find efficient answers to hard problems. What does that say about how a firm should combine many independent views into one decision?</p>
+          <p class="t-body c-secondary">Charles S. Krumholz</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Module: Browse all -->
+    <section class="section" aria-labelledby="browse-title">
+      <div class="container">
+        <div class="section__head toolbar">
+          <div class="section__head-left">
+            <h2 id="browse-title" class="t-h2">Browse all</h2>
+            <div class="chip-group" role="group" aria-label="Filter by type" data-filters>
+              <button class="chip" type="button" aria-pressed="true" data-filter="all">All</button>
+              <button class="chip" type="button" aria-pressed="false" data-filter="Insight">Insight</button>
+              <button class="chip" type="button" aria-pressed="false" data-filter="White Paper">White Paper</button>
+              <button class="chip" type="button" aria-pressed="false" data-filter="Podcast">Podcast</button>
+            </div>
+          </div>
+          <p class="toolbar__count" aria-live="polite" data-count>Showing 6 of 24</p>
+        </div>
+
+        <ul class="card-grid" role="list" data-grid></ul>
+
+        <div class="load-more">
+          <button class="btn btn--secondary" type="button" data-load-more>
+            Load More
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="t-caption c-tertiary" style="margin-top: var(--space-manual-8); text-align: center;">Sample content: titles, authors and dates are placeholders from the design.</p>
+      </div>
+    </section>
+
+    <!-- Module: From the press -->
+    <section class="section section--press" aria-labelledby="press-title">
+      <div class="container">
+        <h2 id="press-title" class="t-h2" style="margin-bottom: var(--space-manual-12);">From the press</h2>
+        <ul class="press-list" role="list" data-press></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Component: Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="site-footer__top">
+        <a class="site-footer__logo" href="index.html" aria-label="45 Degrees home">
+          <img src="assets/brand/logo-footer.svg" alt="" width="270" height="60">
+        </a>
+        <div class="site-footer__cols">
+          <div class="site-footer__col">
+            <h2>Contact</h2>
+            <a class="is-underlined" href="mailto:hello@45degrees.com">hello@45degrees.com</a>
+            <address>000 Street Address, Floor 00<br>New York, NY 10000</address>
+          </div>
+          <nav class="site-footer__col" aria-label="Explore">
+            <h2>Explore</h2>
+            <a href="about.html">About</a>
+            <a href="news.html">News &amp; Insights</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div class="site-footer__col">
+            <h2>Follow</h2>
+            <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__legal">
+        <span>© 2026</span>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#cookies">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script src="js/news.js"></script>
+</body>
+</html>

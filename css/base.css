@@ -1,0 +1,122 @@
+/* ==========================================================================
+   45 Degrees — Base
+   Reset, fonts, type roles, layout primitives, accessibility utilities.
+   Uses tokens only (css/tokens.css). No raw hex values in this file.
+   ========================================================================== */
+
+/* Fonts -------------------------------------------------------------------
+   STK Bureau is licensed. Drop the webfont files into assets/fonts/ and the
+   @font-face rules below pick them up; until then the brand fallbacks
+   (Georgia / Arial) render, per the Typography Fallbacks guideline. */
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: local("STK Bureau Serif Book"), local("STKBureauSerif-Book");  /* + url("../assets/fonts/STKBureauSerif-Book.woff2") format("woff2") once licensed files are added */
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "STK Bureau Sans";
+  src: local("STK Bureau Sans Book"), local("STKBureauSans-Book");  /* + url("../assets/fonts/STKBureauSans-Book.woff2") format("woff2") once licensed files are added */
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "STK Bureau Sans";
+  src: local("STK Bureau Sans Medium"), local("STKBureauSans-Medium");  /* + url("../assets/fonts/STKBureauSans-Medium.woff2") format("woff2") once licensed files are added */
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+
+/* Reset ------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-height) + var(--space-manual-6)); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+
+:root {
+  color-scheme: light;
+  /* Component-level constants derived from tokens */
+  --nav-height: 94px;
+  --cut-sm: 16px;   /* nav CTA corner cut */
+  --cut-md: 20px;   /* button / play corner cut */
+  --page-gutter: var(--space-container-left-right);
+  --page-max: calc(var(--layout-content-max) + 2 * var(--page-gutter));
+  --focus-ring: 2px solid var(--border-focus);
+}
+@media (max-width: 1023px) { :root { --nav-height: 72px; } }
+
+body {
+  background: var(--background-canvas);
+  color: var(--text-primary);
+  font-family: var(--type-family-body);
+  font-weight: var(--type-weight-body);
+  font-size: var(--type-scale-body);
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Type roles ---------------------------------------------------------------
+   Headlines = serif, tight; body = sans, open. "Spacing opens up as type
+   gets smaller." Tracking −2% on all serif headlines (brand hierarchy slide). */
+.t-display, .t-h1, .t-h2, .t-h3 {
+  font-family: var(--type-family-heading);
+  font-weight: var(--type-weight-heading);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.t-display { font-size: var(--type-scale-display); line-height: var(--line-height-display); }
+.t-h1 { font-size: var(--type-scale-h1); }
+.t-h2 { font-size: var(--type-scale-h2); }
+.t-h3 { font-size: var(--type-scale-h3); }
+.t-body-lg { font-size: var(--type-scale-body-lg); line-height: 1.3; }
+.t-body { font-size: var(--type-scale-body); line-height: 1.3; }
+.t-body-sm { font-size: var(--type-scale-body-sm); line-height: 1.3; }
+.t-caption { font-size: var(--type-scale-caption); line-height: var(--line-height-caption); }
+.t-eyebrow { font-size: var(--type-scale-caption); line-height: normal; text-transform: uppercase; letter-spacing: var(--letter-spacing-caption); font-weight: 400; }
+.t-label { font-size: var(--type-scale-label); line-height: var(--line-height-label); font-weight: var(--type-weight-label); }
+/* Figures in data, charts and tables only — never for words. */
+.t-data { font-family: var(--type-family-code); font-weight: var(--type-weight-code); font-variant-numeric: tabular-nums; }
+
+.c-secondary { color: var(--text-secondary); }
+.c-tertiary  { color: var(--text-tertiary); }
+.c-body      { color: var(--color-neutral-800); }
+
+/* Prose — long-form reading. Capped at the reading-max token. */
+.prose { max-width: var(--layout-reading-max); color: var(--color-neutral-800); }
+.prose p + p { margin-top: 1.3em; }
+.prose a { color: var(--text-link); text-underline-offset: 0.15em; }
+
+/* Layout primitives ------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+.stack > * + * { margin-top: var(--stack-gap, var(--space-manual-5)); }
+.rule-top { border-top: var(--border-width-thin) solid var(--border-default); }
+
+/* Accessibility ------------------------------------------------------------ */
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: var(--space-manual-4); top: -100px; z-index: 100;
+  background: var(--palette-core-pollen); color: var(--text-primary);
+  padding: var(--space-manual-3) var(--space-manual-4); text-decoration: none;
+}
+.skip-link:focus { top: var(--space-manual-4); }
+
+/* The 45° signature: a corner cut, up and to the right, on interactive
+   surfaces and media. Apply .cut with --cut set to the size. */
+.cut { clip-path: polygon(var(--cut, var(--cut-md)) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut, var(--cut-md))); }

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>About — 45 Degrees</title>
+  <meta name="claude:search" content="Desktop-first web build of the 45 Degrees About page: an 'Ever upwards' manifesto under a rising 45-degree line, three numbered founding principles with woven ant illustrations, the institute's wider work in research, collaboration and education, and an interactive team explorer where choosing a portrait shows that person's bio.">
+  <meta name="description" content="45 Degrees is the institute uniting finance, science and AI to invest in markets with more clarity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+</head>
+<body class="page-about">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Component: Navigation -->
+  <header class="site-nav" data-nav>
+    <div class="container site-nav__bar">
+      <a class="site-nav__logo" href="index.html" aria-label="45 Degrees home">
+        <img src="assets/brand/logo-nav.svg" alt="" width="108" height="24">
+      </a>
+      <button class="btn btn--secondary btn--sm site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>Menu</button>
+      <nav id="site-menu" class="site-nav__links" aria-label="Primary">
+        <a class="site-nav__link" href="about.html" aria-current="page">About</a>
+        <a class="site-nav__link" href="news.html">Institute</a>
+        <a class="btn btn--secondary btn--sm" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Module: Intro / Manifesto -->
+    <section class="container about-intro" aria-labelledby="about-title">
+      <img class="about-intro__art" src="assets/img/intro-45-line.png" alt="" width="454" height="477" fetchpriority="high">
+      <div class="about-intro__copy">
+        <h1 id="about-title" class="t-h1 stair"><span>Ever</span> <span>upwards</span></h1>
+        <div class="about-intro__story">
+          <p class="t-eyebrow">Manifesto</p>
+          <div class="t-body">
+            <p>When two concepts on different axes move in equal measure, the result is a perfect forty-five-degree line. 45 Degrees was named in celebration of this behavior. We believe the most interesting ideas are found when different disciplines, practices, and types of intelligence are given the opportunity to truly work in tandem. We were built from the ground up to create the conditions that make this possible.</p>
+            <p>Like a forty-five-degree line, we move with disciplined, steady conviction. We have high ambitions as investors, learners, and global citizens. And once our trajectory is set, we don’t waver.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module: Founding Principles -->
+    <section class="principles" aria-labelledby="principles-title">
+      <div class="container">
+        <div class="split principles__head">
+          <h2 id="principles-title" class="t-h3">Our Founding Principles</h2>
+        </div>
+        <ol class="principles__list" role="list" style="padding: 0;">
+          <li class="split principle">
+            <div><span class="index-tag" aria-hidden="true">01</span></div>
+            <div class="principle__main">
+              <h3 class="t-h3"><span class="sr-only">Principle 1: </span>The future needs a new shape of firm.</h3>
+              <div class="principle__art"><img src="assets/img/ant-linework.png" alt="" width="296" height="296" loading="lazy"></div>
+            </div>
+            <p class="principle__text">Instead of retrofitting an old model with new technology, we purpose-built 45 Degrees to unite the best minds and technologies of our time. We need to blur the lines between investor, researcher, engineer, and technology, because the best ideas lie in collaborations and intersections.</p>
+          </li>
+          <li class="split principle">
+            <div><span class="index-tag" aria-hidden="true">02</span></div>
+            <div class="principle__main">
+              <h3 class="t-h3"><span class="sr-only">Principle 2: </span>Consistency over intensity.</h3>
+              <div class="principle__art"><img src="assets/img/ant-linework.png" alt="" width="296" height="296" loading="lazy"></div>
+            </div>
+            <p class="principle__text">The best ideas in investing are disarmingly simple. Holding to them when markets get loud is the hard part. 45 Degrees was built for that, with the context and discipline to make steady progress that outlasts dramatic swings.</p>
+          </li>
+          <li class="split principle">
+            <div><span class="index-tag" aria-hidden="true">03</span></div>
+            <div class="principle__main">
+              <h3 class="t-h3"><span class="sr-only">Principle 3: </span>Knowledge should be shared.</h3>
+              <div class="principle__art"><img src="assets/img/ant-linework.png" alt="" width="296" height="296" loading="lazy"></div>
+            </div>
+            <p class="principle__text">We publish our research and teach what we learn, because giving back to the fields we draw on is an investment worth making. It keeps us honest, keeps us inspired, and makes the whole field smarter, us included.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Module: Wider work -->
+    <section class="wider" aria-labelledby="wider-title">
+      <div class="container">
+        <div class="split">
+          <h2 id="wider-title" class="t-h3">Our wider work</h2>
+          <p class="split__wide wider__lede">We give our time and capital to science, education, and opportunity, because knowledge should make an impact.</p>
+        </div>
+        <div class="split">
+          <ul class="split__wide activities" role="list">
+            <li class="activity">
+              <div class="activity__art"><img src="assets/img/brain-art.png" alt="" width="220" height="180" loading="lazy"></div>
+              <div><h3 class="activity__title">Research</h3><p class="activity__desc">Exploring the teachings waiting in our world and economies</p></div>
+            </li>
+            <li class="activity">
+              <div class="activity__art"><img src="assets/img/ant-linework.png" alt="" width="201" height="201" loading="lazy"></div>
+              <div><h3 class="activity__title">Collaboration</h3><p class="activity__desc">Sharing our work with leading minds and researchers across fields</p></div>
+            </li>
+            <li class="activity">
+              <div class="activity__art"><img src="assets/img/rocket-art.png" alt="" width="125" height="200" loading="lazy"></div>
+              <div><h3 class="activity__title">Education</h3><p class="activity__desc">Funding schooling for the next, innovative generations of talent</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module: Team explore -->
+    <section class="team-section" aria-labelledby="team-title">
+      <div class="container split">
+        <h2 id="team-title" class="t-h3">Exceptional minds working as one</h2>
+        <div class="split__wide team">
+          <ul class="team__cluster" role="list" aria-label="Choose a team member" data-team></ul>
+          <div class="team__bio" aria-live="polite" data-bio></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Component: Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="site-footer__top">
+        <a class="site-footer__logo" href="index.html" aria-label="45 Degrees home">
+          <img src="assets/brand/logo-footer.svg" alt="" width="270" height="60">
+        </a>
+        <div class="site-footer__cols">
+          <div class="site-footer__col">
+            <h2>Contact</h2>
+            <a class="is-underlined" href="mailto:hello@45degrees.com">hello@45degrees.com</a>
+            <address>000 Street Address, Floor 00<br>New York, NY 10000</address>
+          </div>
+          <nav class="site-footer__col" aria-label="Explore">
+            <h2>Explore</h2>
+            <a href="about.html">About</a>
+            <a href="news.html">News &amp; Insights</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div class="site-footer__col">
+            <h2>Follow</h2>
+            <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__legal">
+        <span>© 2026</span>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#cookies">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

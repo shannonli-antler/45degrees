@@ -1,0 +1,332 @@
+/* ==========================================================================
+   45 Degrees — Components
+   One block per component. Each maps to a Figma component (noted in the
+   header comment). Tokens only; component-scoped custom properties are
+   declared at the top of each block when a value has no token yet.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Button — Figma: "Button" (Interactive / Secondary, Icon right)
+   Variants: .btn--secondary (Cirrus, default CTA), .btn--primary (Pollen,
+   reserved for the single most important action on a page).
+   -------------------------------------------------------------------------- */
+.btn {
+  --cut: var(--cut-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--interactive-buttons-gap);
+  min-height: var(--interactive-buttons-size);
+  padding-inline: var(--interactive-buttons-inset);
+  font-family: var(--type-family-body);
+  font-size: var(--type-scale-label);
+  line-height: var(--line-height-label);
+  font-weight: 400;
+  text-decoration: none;
+  border-radius: var(--interactive-buttons-radius);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+  transition: background-color 150ms ease;
+}
+.btn svg { width: var(--icon-size-lg); height: var(--icon-size-lg); flex: none; }
+.btn--secondary { background: var(--interactive-secondary); color: var(--interactive-on-secondary); }
+.btn--secondary:hover { background: var(--interactive-secondary-hover); }
+.btn--secondary:active { background: var(--interactive-secondary-active); }
+.btn--primary { background: var(--interactive-primary); color: var(--interactive-on-primary); }
+.btn--primary:hover { background: var(--interactive-primary-hover); }
+.btn--primary:active { background: var(--interactive-primary-active); }
+.btn--sm { --cut: var(--cut-sm); min-height: 40px; padding: var(--space-manual-3) var(--space-manual-3) var(--space-manual-3) var(--space-manual-4); min-width: 110px; letter-spacing: -0.01em; }
+.btn[disabled], .btn[aria-disabled="true"] { background: var(--interactive-primary-disabled); color: var(--text-disabled); cursor: not-allowed; }
+/* clip-path hides outlines: draw focus inside the shape instead */
+.btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--border-focus); }
+
+/* --------------------------------------------------------------------------
+   Site navigation — Figma: "Navigation"
+   -------------------------------------------------------------------------- */
+.site-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--background-canvas);
+  transition: box-shadow 200ms ease;
+}
+.site-nav[data-scrolled="true"] { box-shadow: 0 1px 0 var(--border-subtle); }
+.site-nav__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: var(--nav-height);
+  padding-block: var(--space-manual-6);
+}
+.site-nav__logo { display: inline-flex; }
+.site-nav__logo img { width: 108px; height: 24px; }
+.site-nav__links { display: flex; align-items: center; gap: var(--space-manual-6); }
+.site-nav__link {
+  font-size: var(--type-scale-label); line-height: 1.2; text-decoration: none;
+  padding-block: var(--space-manual-3);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 200ms ease;
+}
+.site-nav__link:hover, .site-nav__link[aria-current="page"] { background-size: 100% 1px; }
+.site-nav__toggle { display: none; }
+@media (max-width: 1023px) {
+  .site-nav__toggle { display: inline-flex; min-width: 0; padding-inline: var(--space-manual-4) var(--space-manual-3); }
+  .site-nav__links {
+    display: none; position: absolute; inset: 100% 0 auto 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: var(--space-manual-2) var(--page-gutter) var(--space-manual-8);
+    background: var(--background-canvas);
+    border-bottom: var(--border-width-thin) solid var(--border-default);
+  }
+  .site-nav[data-open="true"] .site-nav__links { display: flex; }
+  .site-nav__link { font-size: var(--type-scale-h3); font-family: var(--type-family-heading); padding-block: var(--space-manual-4); border-top: var(--border-width-thin) solid var(--border-subtle); background: none; }
+  .site-nav__links .btn { margin-top: var(--space-manual-4); align-self: flex-start; }
+}
+
+/* --------------------------------------------------------------------------
+   Filter chip — Figma: "Filter/All", "Filter/Insight", …
+   Toggle buttons (aria-pressed). Selected = inverse fill.
+   -------------------------------------------------------------------------- */
+.chip-group { display: flex; flex-wrap: wrap; gap: var(--space-gap-md); }
+.chip {
+  display: inline-flex; align-items: center;
+  min-height: 32px;
+  padding: var(--space-inset-md) var(--space-inset-xl);
+  border: var(--border-width-thin) solid var(--border-default);
+  font-size: var(--font-size-caption); line-height: normal; text-transform: uppercase;
+  color: var(--text-primary);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.chip:hover { border-color: var(--text-primary); }
+.chip[aria-pressed="true"] { background: var(--background-inverse); border-color: var(--background-inverse); color: var(--text-inverse); }
+/* Static tag (non-interactive), e.g. "Featured" */
+.tag {
+  display: inline-flex; padding: var(--space-manual-2) var(--space-inset-xl);
+  background: var(--interactive-primary-disabled);
+  font-size: var(--font-size-caption); text-transform: uppercase; line-height: normal;
+}
+
+/* --------------------------------------------------------------------------
+   Article card — Figma: "Card"
+   Whole card is one link (title is the accessible name).
+   -------------------------------------------------------------------------- */
+.card { position: relative; display: flex; flex-direction: column; gap: var(--space-manual-6); }
+.card__media { aspect-ratio: 427 / 270; background: var(--background-surface); overflow: hidden; }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+.card__body { display: flex; flex-direction: column; gap: 10px; }
+.card__meta, .card__author { font-size: var(--type-scale-body-sm); line-height: 1.3; color: var(--text-secondary); }
+.card__title { font-size: var(--type-scale-h3); }
+.card__link { text-decoration: none; }
+.card__link::after { content: ""; position: absolute; inset: 0; }
+.card:hover .card__media img { transform: scale(1.03); }
+.card:hover .card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.card:has(.card__link:focus-visible) { outline: var(--focus-ring); outline-offset: 4px; }
+.card__link:focus-visible { outline: none; }
+
+/* --------------------------------------------------------------------------
+   Press row — Figma: "Press Card"
+   -------------------------------------------------------------------------- */
+.press-list { border-bottom: var(--border-width-thin) solid var(--border-default); }
+.press-row {
+  display: grid; grid-template-columns: 56px 200px minmax(0, 1fr) auto; align-items: center;
+  gap: var(--space-manual-8);
+  padding-block: var(--space-manual-6);
+  border-top: var(--border-width-thin) solid var(--border-default);
+  text-decoration: none; position: relative;
+}
+.press-row__thumb { width: 56px; height: 56px; object-fit: cover; }
+.press-row__outlet { font-size: var(--font-size-caption); text-transform: uppercase; }
+.press-row__title { font-size: var(--type-scale-h3); }
+.press-row__date { font-size: var(--type-scale-body-sm); color: var(--text-tertiary); white-space: nowrap; }
+.press-row:hover .press-row__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.press-row__ext { width: 16px; height: 16px; display: inline-block; vertical-align: 0.1em; margin-left: 6px; opacity: 0; transition: opacity 150ms ease; }
+.press-row:hover .press-row__ext, .press-row:focus-visible .press-row__ext { opacity: 1; }
+@media (max-width: 767px) {
+  .press-row { grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "thumb outlet" "title title" "date date"; gap: var(--space-manual-3) var(--space-manual-4); }
+  .press-row__thumb { grid-area: thumb; width: 40px; height: 40px; }
+  .press-row__outlet { grid-area: outlet; }
+  .press-row__title { grid-area: title; }
+  .press-row__date { grid-area: date; }
+}
+
+/* --------------------------------------------------------------------------
+   Site footer — Figma: "Footer"
+   NOTE: footer background #1f1f1f is not a token in Figma yet (see DESIGN-SYSTEM.md
+   > Open decisions). Scoped here so it is replaced in one place.
+   -------------------------------------------------------------------------- */
+.site-footer {
+  --footer-bg: #1f1f1f;          /* TODO(tokens): promote to background/inverse-subtle */
+  --footer-rule: #575757;        /* TODO(tokens): promote to border/inverse */
+  background: var(--footer-bg); color: var(--text-inverse);
+  padding-block: var(--space-manual-24) var(--space-section-sm);
+}
+.site-footer__top { display: flex; justify-content: space-between; gap: var(--space-manual-16); flex-wrap: wrap; }
+.site-footer__logo img { width: 270px; height: auto; }
+.site-footer__cols { display: flex; gap: var(--space-manual-24); flex-wrap: wrap; }
+.site-footer__col { display: flex; flex-direction: column; gap: var(--interactive-inset-lg); }
+.site-footer__col h2 { font: inherit; font-size: var(--font-size-caption); text-transform: uppercase; color: var(--text-tertiary); line-height: normal; }
+.site-footer__col a, .site-footer__col address { font-style: normal; font-size: var(--font-size-body); line-height: var(--line-height-body); color: var(--text-inverse); text-decoration: none; }
+.site-footer__col a:hover { text-decoration: underline; }
+.site-footer__col a.is-underlined { text-decoration: underline; }
+.site-footer__legal {
+  margin-top: var(--space-manual-16); padding-top: var(--space-inset-2xl);
+  border-top: var(--border-width-thin) solid var(--footer-rule);
+  display: flex; gap: var(--space-gap-3xl); flex-wrap: wrap;
+  font-size: var(--font-size-caption); text-transform: uppercase; color: var(--text-tertiary);
+}
+.site-footer__legal a { color: inherit; text-decoration: none; }
+.site-footer__legal a:hover { color: var(--text-inverse); }
+@media (max-width: 767px) {
+  .site-footer__logo img { width: 200px; }
+  .site-footer__cols { flex-direction: column; gap: var(--space-manual-10); }
+}
+
+/* --------------------------------------------------------------------------
+   Pattern swatch — Rule 45 woven pattern used as a stamp / strip.
+   Every instance carries its Pattern ID (data-pattern-id) for traceability.
+   -------------------------------------------------------------------------- */
+.pattern { object-fit: cover; }
+.pattern-strip { position: absolute; inset: 0 auto 0 0; width: 8px; height: 100%; object-fit: cover; }
+
+/* --------------------------------------------------------------------------
+   Author — Figma: "White Paper / Module › Author"
+   Headshot on the cut-corner card (Imagery · Headshots guideline).
+   -------------------------------------------------------------------------- */
+.author { display: flex; align-items: center; gap: var(--space-manual-4); }
+.author__photo { --cut: 14px; width: 56px; height: 56px; object-fit: cover; background: var(--interactive-primary-disabled); }
+.author__name { font-size: var(--type-scale-label); line-height: var(--line-height-label); font-weight: var(--type-weight-label); }
+.author__role { font-size: var(--type-scale-caption); line-height: var(--line-height-caption); color: var(--text-tertiary); margin-top: var(--space-manual-1); }
+
+/* --------------------------------------------------------------------------
+   Callout (Executive Summary) — Figma: "White Paper / Module › Executive Summary"
+   -------------------------------------------------------------------------- */
+.callout {
+  position: relative; overflow: hidden;
+  background: var(--background-surface-secondary);
+  padding: var(--space-manual-12) var(--space-manual-6) var(--space-manual-12) var(--space-manual-12);
+  display: flex; flex-direction: column; gap: var(--space-manual-5);
+}
+.callout ul { padding-left: var(--space-manual-6); color: var(--color-neutral-800); line-height: 1.3; }
+.callout li::marker { color: var(--text-tertiary); }
+
+/* --------------------------------------------------------------------------
+   Pull quote — Figma: "White Paper / Module › Pull Quote"
+   -------------------------------------------------------------------------- */
+.pull-quote { position: relative; padding: var(--space-manual-2) 0 var(--space-manual-2) var(--space-manual-12); display: flex; flex-direction: column; gap: var(--space-manual-6); }
+.pull-quote blockquote { font-family: var(--type-family-heading); font-weight: var(--type-weight-heading); font-size: var(--type-scale-h1); line-height: 1; letter-spacing: -0.02em; text-wrap: pretty; }
+.pull-quote figcaption { font-size: var(--type-scale-body-sm); color: var(--text-tertiary); }
+
+/* --------------------------------------------------------------------------
+   Stat — Figma: "Stat Column". The rising 45° rule is drawn in CSS so it
+   keeps its angle at any height.
+   -------------------------------------------------------------------------- */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-manual-8); }
+.stat { --rise: 39px; position: relative; min-height: 352px; padding-left: calc(var(--rise) + var(--space-manual-6)); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-manual-3); }
+.stat::before { content: ""; position: absolute; left: 0; top: var(--rise); bottom: 0; border-left: 1px solid var(--color-neutral-400); }
+.stat::after { content: ""; position: absolute; left: 0; top: var(--rise); width: calc(var(--rise) * 1.4142); border-top: 1px solid var(--color-neutral-400); transform: rotate(-45deg); transform-origin: 0 0; }
+.stat__value { font-family: var(--type-family-heading); font-weight: var(--type-weight-display); font-size: var(--type-scale-display); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-display); }
+.stat__desc { color: var(--color-neutral-800); line-height: 1.3; }
+.stat__source { font-size: var(--type-scale-caption); line-height: var(--line-height-caption); color: var(--text-tertiary); }
+@media (max-width: 1023px) {
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stat { min-height: 220px; }
+}
+
+/* --------------------------------------------------------------------------
+   Figure (chart) — Figma: "Figure — Gross exposure"
+   Donut is drawn from data (js/site.js) with the data palette tokens; the
+   legend is a real <table> so the numbers are accessible and copyable.
+   -------------------------------------------------------------------------- */
+.figure__panel { background: var(--background-surface-secondary); border-radius: var(--radius-sm); padding: var(--space-manual-12); display: flex; align-items: center; justify-content: center; gap: var(--space-manual-16); flex-wrap: wrap; }
+.donut { position: relative; width: min(400px, 100%); aspect-ratio: 1; flex: none; }
+.donut svg { width: 100%; height: 100%; }
+.donut__total { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; pointer-events: none; }
+.donut__value { font-family: var(--type-family-heading); font-size: clamp(36px, 14cqi, 57px); line-height: 1.1; letter-spacing: -0.02em; }
+.donut { container-type: inline-size; }
+.donut__label { font-size: var(--type-scale-body-sm); color: var(--text-secondary); }
+.donut path { transition: opacity 150ms ease; }
+.donut[data-hover] path:not([data-active]) { opacity: 0.25; }
+.legend { flex: 1 1 320px; max-width: 560px; border-collapse: collapse; font-size: 14.4px; }
+.legend th, .legend td { padding: 6px 0; border-bottom: 0.6px solid var(--color-neutral-400); text-align: left; font-weight: 300; letter-spacing: -0.01em; }
+.legend tr:last-child td, .legend tr:last-child th { border-bottom: 0; }
+.legend thead th { font-size: var(--type-scale-caption); color: var(--text-tertiary); border-bottom: var(--border-width-thin) solid var(--color-neutral-400); }
+.legend .num { text-align: right; padding-left: var(--space-manual-3); width: 80px; }
+.legend .dot { display: inline-block; width: 9.6px; height: 9.6px; border-radius: 50%; margin-right: 14px; vertical-align: 0.05em; }
+.legend tbody tr { cursor: default; }
+.legend tbody tr[data-active] th, .legend tbody tr[data-active] td { background: var(--background-canvas); }
+.figure__caption { display: flex; flex-direction: column; gap: var(--space-manual-2); }
+@media (max-width: 639px) { .figure__panel { padding: var(--space-manual-6); gap: var(--space-manual-8); } }
+
+/* --------------------------------------------------------------------------
+   Table of contents + endnotes — Figma: "Sidebar (sticky)"
+   -------------------------------------------------------------------------- */
+.toc__label, .endnotes__label { font-size: var(--type-scale-caption); line-height: var(--line-height-caption); color: var(--text-tertiary); text-transform: uppercase; }
+.toc ol { list-style: none; padding: 0; margin-top: var(--space-manual-4); border-bottom: var(--border-width-thin) solid var(--border-subtle); }
+.toc li { border-top: var(--border-width-thin) solid var(--border-subtle); }
+.toc a { display: flex; gap: var(--space-manual-3); padding-block: var(--space-manual-3); text-decoration: none; font-size: var(--type-scale-body-sm); line-height: 1.3; color: var(--text-secondary); transition: color 150ms ease; }
+.toc a span:first-child { font-size: var(--type-scale-caption); line-height: var(--line-height-caption); color: var(--text-tertiary); padding-top: 1px; font-variant-numeric: tabular-nums; }
+.toc a:hover, .toc a[aria-current="true"] { color: var(--text-primary); }
+.endnotes { border-top: var(--border-width-thin) solid var(--border-default); padding-top: var(--space-manual-8); }
+.endnotes ol { margin-top: var(--space-manual-4); padding-left: 21px; font-size: var(--type-scale-body-sm); line-height: 1.3; color: var(--color-neutral-800); }
+.endnotes li + li { margin-top: 2px; }
+.endnotes li:target { background: var(--palette-core-pollen); }
+.endnotes .backref { margin-left: 4px; color: var(--text-tertiary); text-decoration: none; }
+.fnref { font-size: 0.7em; vertical-align: super; line-height: 0; text-decoration: none; color: var(--text-link); padding-inline: 1px; }
+.fnref:hover { text-decoration: underline; }
+
+/* --------------------------------------------------------------------------
+   Index tag — Figma: "Tag" (Founding Principles numbers)
+   Cirrus chip with the 45° corner cut; numbers a sequence. Not interactive.
+   -------------------------------------------------------------------------- */
+.index-tag {
+  --cut: 14.4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 33.6px; padding: 0 var(--space-manual-3);
+  background: var(--interactive-secondary); color: var(--interactive-on-secondary);
+  font-size: var(--type-scale-label); line-height: 1.2; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+
+/* --------------------------------------------------------------------------
+   Activity — Figma: "Wider work › Activities › Research | Collaboration | Education"
+   Illustration bottom-aligned in a fixed art well, then label + description.
+   -------------------------------------------------------------------------- */
+.activity { display: flex; flex-direction: column; gap: var(--space-manual-6); }
+.activity__art { height: 200px; display: flex; align-items: flex-end; }
+.activity__art img { max-height: 100%; width: auto; }
+.activity__title { font-size: var(--type-scale-label); line-height: 1.2; font-weight: var(--type-weight-label); letter-spacing: -0.01em; }
+.activity__desc { font-size: var(--type-scale-body); line-height: 1.2; letter-spacing: -0.01em; color: var(--text-secondary); }
+
+/* --------------------------------------------------------------------------
+   Team explorer — Figma: "Team grid" (variants Active=1…5)
+   Five cut-corner portraits in a fixed constellation. Selecting one scales it
+   ×1.25 from its outer corner (as in the Figma variants) and swaps the bio.
+   Positions are % of the 637×668 Figma frame, so it scales with its column.
+   -------------------------------------------------------------------------- */
+.team { display: grid; grid-template-columns: minmax(0, 637fr) minmax(0, 321fr); gap: var(--space-manual-12); align-items: center; }
+.team__cluster { position: relative; aspect-ratio: 637 / 668; list-style: none; padding: 0; }
+.team__member { position: absolute; width: 31.7%; aspect-ratio: 1; }
+.team__btn {
+  --cut: 18%;
+  display: block; width: 100%; height: 100%;
+  background: var(--background-surface-secondary);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+  opacity: 0.3; transform-origin: var(--origin);
+  transition: transform 350ms cubic-bezier(.2,.7,.2,1), opacity 250ms ease;
+}
+.team__btn img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.team__btn:hover { opacity: 0.6; }
+.team__btn[aria-pressed="true"] { opacity: 1; transform: scale(1.25); }
+.team__member:has([aria-pressed="true"]) { z-index: 2; }
+.team__btn:focus-visible { outline: none; opacity: 1; box-shadow: inset 0 0 0 3px var(--border-focus); }
+/* Constellation (x, y as % of frame; transform-origin = the corner that stays put) */
+.team__member:nth-child(1) { left: 5.02%;  top: 64.97%; --origin: 100% 0; }
+.team__member:nth-child(2) { left: 5.02%;  top: 11.98%; --origin: 100% 100%; }
+.team__member:nth-child(3) { left: 36.73%; top: 35.03%; --origin: 50% 50%; }
+.team__member:nth-child(4) { left: 68.29%; top: 4.79%;  --origin: 0 100%; }
+.team__member:nth-child(5) { left: 68.29%; top: 57.49%; --origin: 0 0; }
+.team__bio { display: flex; flex-direction: column; gap: var(--space-manual-6); }
+.team__name { font-size: var(--type-scale-h3); }
+.team__role { font-size: var(--type-scale-body-sm); line-height: 1.2; margin-top: var(--space-manual-2); }
+.team__text { font-size: var(--type-scale-body); line-height: 1.3; letter-spacing: -0.01em; }
+.team__text p + p { margin-top: 1em; }
+.team__text[data-clamped="true"] { display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+.team__more { align-self: flex-start; font-size: var(--type-scale-body-sm); text-decoration: underline; text-underline-offset: 0.15em; min-height: 44px; }
+@media (max-width: 1023px) {
+  .team { grid-template-columns: minmax(0, 1fr); gap: var(--space-manual-10); }
+  .team__cluster { max-width: 520px; width: 100%; }
+}

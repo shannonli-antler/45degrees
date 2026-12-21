@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>A White Paper title that runs to two lines — 45 Degrees</title>
+  <meta name="claude:search" content="Desktop-first web build of the 45 Degrees publication (white paper) template: sticky contents sidebar with scroll tracking and endnotes, article header with authors, executive summary, body section, pull quote, key statistics and an interactive donut chart of gross exposure by sector. Built from the Figma design on a shared token system.">
+  <meta name="description" content="A 45 Degrees white paper.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+</head>
+<body class="page-publication">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Component: Navigation -->
+  <header class="site-nav" data-nav>
+    <div class="container site-nav__bar">
+      <a class="site-nav__logo" href="index.html" aria-label="45 Degrees home">
+        <img src="assets/brand/logo-nav.svg" alt="" width="108" height="24">
+      </a>
+      <button class="btn btn--secondary btn--sm site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>Menu</button>
+      <nav id="site-menu" class="site-nav__links" aria-label="Primary">
+        <a class="site-nav__link" href="about.html">About</a>
+        <a class="site-nav__link" href="news.html">Institute</a>
+        <a class="btn btn--secondary btn--sm" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container article-layout">
+    <!-- Sidebar (sticky): contents + endnotes -->
+    <aside class="article-sidebar" aria-label="Article navigation">
+      <div class="article-sidebar__sticky">
+        <nav class="toc" aria-labelledby="toc-label">
+          <p id="toc-label" class="toc__label">Contents</p>
+          <ol data-toc>
+            <li><a href="#summary"><span>01</span><span>Executive Summary</span></a></li>
+            <li><a href="#section-1"><span>02</span><span>Subheading that introduces the section</span></a></li>
+            <li><a href="#statistics"><span>03</span><span>Key statistics</span></a></li>
+            <li><a href="#figure-1"><span>04</span><span>Figure Title</span></a></li>
+          </ol>
+        </nav>
+        <section class="endnotes" aria-labelledby="endnotes-label">
+          <h2 id="endnotes-label" class="endnotes__label">Endnotes</h2>
+          <ol data-endnotes>
+            <li id="endnote-1">Author Last Name, First Name. “Title of Source.” Publisher, Year. <a class="backref" href="#ref-1" aria-label="Back to reference 1">↩</a></li>
+            <li id="endnote-2">Organization. “Report Title.” Month Year. URL. <a class="backref" href="#ref-2" aria-label="Back to reference 2">↩</a></li>
+            <li id="endnote-3">Author Last Name, First Name. “Article Title.” Journal Name, vol. 00, no. 0, Year, pp. 00–00.</li>
+            <li id="endnote-4">Internal analysis, 45 Degrees, Month Year.</li>
+          </ol>
+        </section>
+      </div>
+    </aside>
+
+    <article class="article" aria-labelledby="article-title">
+      <!-- White Paper / Module: Header -->
+      <header class="article__header">
+        <div class="article__meta">
+          <img class="pattern" src="assets/patterns/45D-160E-SMQN.png" alt="" width="36" height="36" data-pattern-id="45D-160E-SMQN">
+          <span>White Paper</span><span aria-hidden="true">•</span>
+          <time datetime="2026-12">December 2026</time><span aria-hidden="true">•</span>
+          <span>12 min read</span>
+        </div>
+        <h1 id="article-title" class="t-h1">A White Paper title that runs to two lines</h1>
+        <p class="t-body article__dek">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </header>
+
+      <!-- Contents (tablet + mobile) -->
+      <details class="toc-disclosure mobile-only" style="margin-bottom: var(--space-manual-8);">
+        <summary>Contents <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <nav class="toc" aria-label="Contents"><ol data-toc-mobile></ol></nav>
+      </details>
+
+      <!-- White Paper / Module: Authors -->
+      <section class="authors" aria-labelledby="authors-label">
+        <h2 id="authors-label" class="t-caption c-tertiary" style="font-weight: inherit;">Authors</h2>
+        <ul>
+          <li class="author">
+            <img class="author__photo cut" src="assets/img/author-1.png" alt="" width="56" height="56">
+            <div><p class="author__name">Author Name</p><p class="author__role">Title, 45 Degrees</p></div>
+          </li>
+          <li class="author">
+            <img class="author__photo cut" src="assets/img/author-2.png" alt="" width="56" height="56">
+            <div><p class="author__name">Author Name</p><p class="author__role">Title, 45 Degrees</p></div>
+          </li>
+          <li class="author">
+            <img class="author__photo cut" src="assets/img/author-1.png" alt="" width="56" height="56">
+            <div><p class="author__name">Author Name</p><p class="author__role">Title, 45 Degrees</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- White Paper / Module: Executive Summary -->
+      <div class="article__block">
+        <section id="summary" class="callout" aria-labelledby="summary-title" data-section>
+          <img class="pattern-strip" src="assets/patterns/45D-152T-SGXM.png" alt="" data-pattern-id="45D-152T-SGXM">
+          <h2 id="summary-title" class="t-h2">Executive Summary</h2>
+          <p class="t-body c-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <ul>
+            <li>Key takeaway one, written as a complete, plain-language sentence</li>
+            <li>Key takeaway two, written as a complete, plain-language sentence</li>
+            <li>Key takeaway three, written as a complete, plain-language sentence</li>
+            <li>Key takeaway four, written as a complete, plain-language sentence</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- White Paper / Module: Section -->
+      <section id="section-1" class="article__section" aria-labelledby="s1-title" data-section>
+        <div class="article__section-head">
+          <p class="t-caption c-tertiary">01</p>
+          <h2 id="s1-title" class="t-h2">Subheading that introduces the section</h2>
+        </div>
+        <div class="prose t-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.<a class="fnref" id="ref-1" href="#endnote-1" aria-label="Endnote 1">[1]</a></p>
+          <p>Curabitur pretium tincidunt lacus, nec gravida sapien. Nulla facilisi. Integer euismod lacus luctus magna tempus, a hendrerit erat sollicitudin. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; donec velit neque, auctor sit amet aliquam vel, ullamcorper sit amet ligula. Vivamus suscipit tortor eget felis porttitor volutpat, quis lobortis nisl fermentum.<a class="fnref" id="ref-2" href="#endnote-2" aria-label="Endnote 2">[2]</a></p>
+        </div>
+      </section>
+
+      <!-- White Paper / Module: Pull Quote -->
+      <div class="article__quote">
+        <figure class="pull-quote">
+          <img class="pattern-strip" src="assets/patterns/45D-152T-SGXM.png" alt="" data-pattern-id="45D-152T-SGXM">
+          <blockquote><p>“A pull quote that lifts one memorable idea out of the section and gives it room to land.”</p></blockquote>
+          <figcaption>Author Name, Title, 45 Degrees</figcaption>
+        </figure>
+      </div>
+
+      <!-- Module: Statistics -->
+      <section id="statistics" class="article__section article__section--ruled" aria-label="Key statistics" data-section>
+        <div class="stats">
+          <div class="stat"><p class="stat__value">X%</p><p class="stat__desc">A short description of what this number represents and why it matters.</p><p class="stat__source">Source: Organization, 2026 <a class="fnref" href="#endnote-2" aria-label="Endnote 2">[2]</a></p></div>
+          <div class="stat"><p class="stat__value">X%</p><p class="stat__desc">A short description of what this number represents and why it matters.</p><p class="stat__source">Source: Organization, 2026 <a class="fnref" href="#endnote-2" aria-label="Endnote 2">[2]</a></p></div>
+          <div class="stat"><p class="stat__value">X%</p><p class="stat__desc">A short description of what this number represents and why it matters.</p><p class="stat__source">Source: Organization, 2026 <a class="fnref" href="#endnote-2" aria-label="Endnote 2">[2]</a></p></div>
+        </div>
+      </section>
+
+      <!-- Module: Figure -->
+      <section id="figure-1" class="article__figure" aria-labelledby="fig1-title" data-section>
+        <p class="t-caption c-tertiary">Figure 01</p>
+        <h2 id="fig1-title" class="t-h2">Gross exposure by sector, March 2029</h2>
+        <figure class="figure__panel" style="margin-top: var(--space-manual-8);">
+          <div class="donut" data-donut>
+            <svg viewBox="0 0 400 400" role="img" aria-labelledby="fig1-title fig1-cap"></svg>
+            <div class="donut__total"><span class="donut__value">$4.8B</span><span class="donut__label">Gross exposure</span></div>
+          </div>
+          <table class="legend" data-legend>
+            <caption class="sr-only">Share of gross exposure by sector</caption>
+            <thead><tr><th scope="col">Sector</th><th scope="col" class="num">Share</th><th scope="col" class="num">Exposure</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </figure>
+        <div class="figure__caption" style="margin-top: var(--space-manual-4);">
+          <p id="fig1-cap" class="t-body-sm c-body">Share of USD 4.8B gross exposure across ten sectors.</p>
+          <p class="t-caption c-tertiary">Source: Organization, 2026</p>
+        </div>
+      </section>
+
+      <!-- Endnotes (tablet + mobile) -->
+      <section class="endnotes endnotes--mobile mobile-only" aria-label="Endnotes" data-endnotes-mobile></section>
+    </article>
+  </main>
+
+  <!-- Component: Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="site-footer__top">
+        <a class="site-footer__logo" href="index.html" aria-label="45 Degrees home">
+          <img src="assets/brand/logo-footer.svg" alt="" width="270" height="60">
+        </a>
+        <div class="site-footer__cols">
+          <div class="site-footer__col">
+            <h2>Contact</h2>
+            <a class="is-underlined" href="mailto:hello@45degrees.com">hello@45degrees.com</a>
+            <address>000 Street Address, Floor 00<br>New York, NY 10000</address>
+          </div>
+          <nav class="site-footer__col" aria-label="Explore">
+            <h2>Explore</h2>
+            <a href="about.html">About</a>
+            <a href="news.html">News &amp; Insights</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div class="site-footer__col">
+            <h2>Follow</h2>
+            <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__legal">
+        <span>© 2026</span>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#cookies">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script src="js/publication.js"></script>
+</body>
+</html>
