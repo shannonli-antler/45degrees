@@ -1,6 +1,6 @@
 # 45 Degrees — Website
 
-Static, dependency-free build of the 45 Degrees site from the Figma file "[i] 45 Degree Digital Design".
+Static build (no build step) of the 45 Degrees site from the Figma file "[i] 45 Degree Digital Design".
 
 **Start with [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).** It holds the brand foundations, token pipeline, components, UX/accessibility standards, governance and open decisions.
 
@@ -21,6 +21,11 @@ No build step is needed for the pages. Serve the folder so relative paths resolv
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
+
+## Runtime dependencies
+
+- [Lenis](https://github.com/darkroomengineering/lenis) 1.3.32 for smooth scrolling, from jsDelivr with an integrity hash. To upgrade it, change the version and the `integrity` hash in all four pages together. See DESIGN-SYSTEM.md §4.
+- Geist Mono from Google Fonts.
 
 ## Tokens
 

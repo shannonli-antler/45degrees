@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.2 · Draft · December 2026
+> **Status:** v0.4 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -57,11 +57,13 @@ Modes map to CSS like this:
 
 | Figma mode | CSS |
 |---|---|
-| Brand "45 Degrees" | `:root` (default) |
+| Brand "45 Degrees" | `:root` (default), or `[data-brand="brand-1"]` |
 | Brand "Brand 2" | `[data-brand="brand-2"]` (theming test only) |
-| Semantic Light | `:root` (default) |
-| Semantic Dark | `[data-color-mode="dark"]`, opt-in and **not approved for pages yet** |
-| Desktop / Tablet / Mobile | `:root` / `@media (max-width: 1023px)` / `@media (max-width: 639px)` |
+| Semantic Light | `:root` (default), or `[data-theme="light"]` |
+| Semantic Dark | `[data-theme="dark"]`, opt-in and **not approved for pages yet** |
+| Desktop / Tablet / Mobile | `:root` / `@media (max-width: 1023px)` / `@media (max-width: 767px)` |
+
+Theme and brand attributes and breakpoints match the Red Antler Starter System: `data-theme="dark|light"` and `data-brand="brand-1|brand-2"` work on `<html>` or on any section, and nest. Semantic colour is re-declared wherever either attribute is set, so `role/*` aliases resolve to the nearest brand.
 
 ---
 
@@ -185,6 +187,7 @@ Also: serif for anything that *names* (page, section, article, quote, big number
 ## 4. Motion **[Provisional]**
 
 - Short and functional: 150ms for colour and state, 200ms for underlines and menus, 400ms for image zoom on hover (≤ 1.03 scale).
+- **Smooth scrolling:** every page uses [Lenis](https://github.com/darkroomengineering/lenis) 1.3.32, loaded from jsDelivr with a subresource-integrity hash and started in `js/site.js` (instance on `window.lenis`). Same-page links (skip link, contents, footnotes, back-refs) glide to their target and stop below the sticky nav (Lenis reads `scroll-padding-top`); when they arrive the URL hash is set, so `:target` styles and keyboard focus behave as with a native jump. Lenis is off under `prefers-reduced-motion: reduce`, and scrolling falls back to native if the script doesn't load. Any element that scrolls on its own (like the Publication sidebar) carries `data-lenis-prevent`.
 - Everything is disabled under `prefers-reduced-motion: reduce`.
 - Weave animations (Flow Through, Loom Sweep, Warp/Weft) are for hero and brand moments only. They are not in the page templates yet.
 
@@ -195,13 +198,13 @@ Also: serif for anything that *names* (page, section, article, quote, big number
 | Breakpoint | Range | Figma mode | Columns (cards) |
 |---|---|---|---|
 | Desktop | ≥ 1024px | Desktop | 3 |
-| Tablet | 640–1023px | Tablet | 2 |
-| Mobile | < 640px | Mobile | 1 |
+| Tablet | 768–1023px | Tablet | 2 |
+| Mobile | < 768px | Mobile | 1 |
 
 - **Container:** `.container` = max content `--layout-content-max` (1280) + side gutters `--page-gutter`. Default gutter is `--space-container-left-right` (80 / 52 / 24).
 - **Reading measure:** long-form text is capped at `--layout-reading-max` (780px).
 - **Sidebar column:** `--layout-column-min` (280px), gap `--space-manual-16` (64).
-- **Editorial split grid** (`.split`): three proportional columns, **318 : 546 : 432**, gap `--space-gap-2xl` (24). At 1440 inside the 48px gutter these are exactly the Figma columns. Section titles sit in column 1. `.split__wide` spans columns 2–3 (1002px), used for ledes, the activity row and the team explorer. Below 1024 it becomes 2 columns (title full width), and below 640 it becomes 1.
+- **Editorial split grid** (`.split`): three proportional columns, **318 : 546 : 432**, gap `--space-gap-2xl` (24). At 1440 inside the 48px gutter these are exactly the Figma columns. Section titles sit in column 1. `.split__wide` spans columns 2–3 (1002px), used for ledes, the activity row and the team explorer. Below 1024 it becomes 2 columns (title full width), and below 768 it becomes 1.
 - **Gutters by page:** News and About use 48px (`--space-manual-12`); Publication uses `--space-container-left-right` (80). Logos and section headings on News and About therefore line up at x = 48. See §12-5.
 - **Section rhythm:** sections are separated by a 1px `--border-default` rule, with `--space-manual-12` (48) above the heading and `--space-section-xl` (120) below.
 - **Grid gutter:** cards `--space-gap-3xl` (32) column, `--space-manual-12` (48) row.
@@ -370,7 +373,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 | 6 | Body copy spans about 936px (≈ 130 characters per line) in the Publication design. | Capped at `--layout-reading-max` (780px) for readability. | Design: confirm. |
 | 7 | STK Bureau webfont licence. | Georgia / Arial fallbacks per brand guidelines. | Brand: provide WOFF2 files and a web licence. |
 | 8 | Featured media shows a play glyph, implying video. | Decorative; the whole tile links to the article. | Content: is featured video planned? If so, add a video modal component. |
-| 9 | Dark mode exists in the semantic variables but isn't designed for pages. | Opt-in only (`data-color-mode="dark"`). | Brand: approve or remove. |
+| 9 | Dark mode exists in the semantic variables but isn't designed for pages. | Opt-in only (`data-theme="dark"`). | Brand: approve or remove. |
 | 10 | News nav in Figma has an image fill behind it. | Solid canvas with a 1px rule on scroll. | Design: confirm intent. |
 | 11 | Article types. All design cards read "Insights", but filters include White Paper and Podcast. | Sample data mixes types so the filters can be demonstrated. | Content: confirm the taxonomy. |
 | 12 | 45° photo slice treatment isn't on these pages yet. | Documented (§2.2); no component. | Build when photography enters a template. |
@@ -387,6 +390,8 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.4 | 2026-12-20 | Lenis smooth scrolling on all pages (§4): script tag before `js/site.js`, Lenis rules in `css/base.css`, anchor handling with nav offset, off under reduced motion, `data-lenis-prevent` on the Publication sidebar. |
+| 0.3 | 2026-12-20 | **Breaking:** aligned with the Red Antler Starter System. Dark mode moves from `data-color-mode="dark"` to `data-theme="dark"` (plus `data-theme="light"`). The default brand also answers to `data-brand="brand-1"`. Mobile breakpoint moves from < 640 to < 768, so 640–767px now gets the mobile layout. Token build (`scripts/build-tokens.py`) updated and `css/tokens.css` regenerated. Fix: `data-brand="brand-2"` didn't change `interactive/primary` because unchanged aliases such as `role/primary` weren't re-declared; the Brand 2 block now emits every variable. |
 | 0.2 | 2026-12-20 | About page. New components: index tag, activity, team explorer. New layout: editorial split grid. About gutter aligned to Institute (48px). About type normalised to system styles. Open decisions 13–18. |
 | 0.1 | 2026-12-20 | First draft. Token pipeline from Figma variables; foundations from Brand Guidelines (Dec 2026); components and templates for News and Publication; UX/a11y standards; governance; 12 open decisions. |
 

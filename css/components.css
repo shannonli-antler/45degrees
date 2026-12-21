@@ -248,7 +248,7 @@
 .legend tbody tr { cursor: default; }
 .legend tbody tr[data-active] th, .legend tbody tr[data-active] td { background: var(--background-canvas); }
 .figure__caption { display: flex; flex-direction: column; gap: var(--space-manual-2); }
-@media (max-width: 639px) { .figure__panel { padding: var(--space-manual-6); gap: var(--space-manual-8); } }
+@media (max-width: 767px) { .figure__panel { padding: var(--space-manual-6); gap: var(--space-manual-8); } }
 
 /* --------------------------------------------------------------------------
    Table of contents + endnotes — Figma: "Sidebar (sticky)"
