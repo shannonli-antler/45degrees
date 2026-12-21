@@ -24,7 +24,7 @@
   const list = document.querySelector('[data-team]');
   const bio = document.querySelector('[data-bio]');
 
-  list.innerHTML = TEAM.map((m, i) => `<li class="team__member" style="--member-color: var(${COLORS[i]})">
+  list.innerHTML = TEAM.map((m, i) => `<li class="team__member">
     <button class="team__btn" type="button" aria-pressed="false" data-i="${i}" aria-label="${esc(m.name)}, ${esc(m.role)}">
       <span class="team__photo"><img src="${PORTRAIT}" alt="" width="252" height="252" loading="lazy"></span>
     </button></li>`).join('');

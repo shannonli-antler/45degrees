@@ -316,12 +316,12 @@
   opacity: 0.3; filter: grayscale(1); transform-origin: var(--origin);
   transition: transform 350ms cubic-bezier(.2,.7,.2,1), opacity 250ms ease, filter 250ms ease;
 }
-/* The photo carries the 45° corner cut; the notch it leaves fills with the member's
-   colour when they are selected. */
+/* The photo carries the 45° corner cut; the notch it leaves fills with the Pollen
+   accent (interactive/primary) when the member is selected. */
 .team__photo { display: block; width: 100%; height: 100%; background: var(--background-surface-secondary); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
 .team__btn::before {
   content: ""; position: absolute; inset: 0;
-  background: var(--member-color); clip-path: polygon(0 0, var(--cut) 0, 0 var(--cut));
+  background: var(--interactive-primary); clip-path: polygon(0 0, var(--cut) 0, 0 var(--cut));
   opacity: 0; transition: opacity 150ms ease;
 }
 .team__btn img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
