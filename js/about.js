@@ -33,8 +33,7 @@
         <h3 class="t-h3 team__name">${esc(m.name)}</h3>
         <p class="team__role">${esc(m.role)}</p>
       </div>
-      <div class="team__text">${m.bio.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-      ${m.bio === TBD ? '<p class="t-caption c-tertiary">Sample: portrait and bio are placeholders from the design.</p>' : ''}`;
+      <div class="team__text">${m.bio.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`;
 
   // Hidden copies of every bio share the visible bio's grid cell, so the box is always
   // as tall as the longest one and the page doesn't shift when the selection changes.

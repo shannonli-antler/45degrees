@@ -381,7 +381,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 | 13 | Primary nav label: About's Figma frame says "News + Insights"; the Institute frame says "Institute"; the footer says "News & Insights". | All pages use "Institute" in the nav for consistency. | Content: pick one label and use it in nav, footer and page H1. |
 | 14 | About section headings in Figma use 110–120% leading and −1% tracking instead of the H3 style. | Normalised to `.t-h3` (see §7.3). | Design: confirm, or add a "Title / Editorial" text style to Figma. |
 | 15 | About copy edits: principle 1 read "…45 Degrees we purpose-built 45 Degrees…"; "Collaboration" ended mid-sentence ("…researchers across"). | Fixed to "we purpose-built 45 Degrees…" and "…researchers across fields". | Content: confirm final wording. |
-| 16 | Team: all five members share one placeholder portrait, and all bios repeat Scott J. Friedman's. | Scott keeps his bio; the others read "Bio to come." with a sample note, so no one is shown another person's career. | Content: supply portraits and bios. |
+| 16 | Team: all five members share one placeholder portrait, and all bios repeat Scott J. Friedman's. | Scott keeps his bio; the others read "Bio to come.", so no one is shown another person's career. | Content: supply portraits and bios. |
 | 17 | The same ant illustration repeats across all three principles and the Collaboration activity. | Kept as designed. | Design: one Emergence illustration per principle? |
 | 18 | The Team frame holds a statement line positioned outside its bounds (y = 929 in a 900px frame), so it doesn't show in Figma. | Not built. | Design: keep or delete. |
 
