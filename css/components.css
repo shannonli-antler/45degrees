@@ -312,17 +312,25 @@
 .team__member { position: absolute; width: 31.7%; aspect-ratio: 1; }
 .team__btn {
   --cut: 18%;
-  display: block; width: 100%; height: 100%;
-  background: var(--background-surface-secondary);
-  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
-  opacity: 0.3; transform-origin: var(--origin);
-  transition: transform 350ms cubic-bezier(.2,.7,.2,1), opacity 250ms ease;
+  position: relative; display: block; width: 100%; height: 100%;
+  opacity: 0.3; filter: grayscale(1); transform-origin: var(--origin);
+  transition: transform 350ms cubic-bezier(.2,.7,.2,1), opacity 250ms ease, filter 250ms ease;
+}
+/* The photo carries the 45° corner cut; the notch it leaves fills with the member's
+   colour when they are selected. */
+.team__photo { display: block; width: 100%; height: 100%; background: var(--background-surface-secondary); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
+.team__btn::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--member-color); clip-path: polygon(0 0, var(--cut) 0, 0 var(--cut));
+  opacity: 0; transition: opacity 150ms ease;
 }
 .team__btn img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
-.team__btn:hover { opacity: 0.6; }
-.team__btn[aria-pressed="true"] { opacity: 1; transform: scale(1.25); }
+.team__btn:hover { opacity: 0.6; filter: grayscale(0.5); }
+.team__btn[aria-pressed="true"] { opacity: 1; filter: none; transform: scale(1.25); }
+.team__btn[aria-pressed="true"]::before { opacity: 1; }
 .team__member:has([aria-pressed="true"]) { z-index: 2; }
-.team__btn:focus-visible { outline: none; opacity: 1; box-shadow: inset 0 0 0 3px var(--border-focus); }
+.team__btn:focus-visible { outline: none; opacity: 1; filter: none; }
+.team__btn:focus-visible .team__photo { box-shadow: inset 0 0 0 3px var(--border-focus); }
 /* Constellation (x, y as % of frame; transform-origin = the corner that stays put) */
 .team__member:nth-child(1) { left: 5.02%;  top: 64.97%; --origin: 100% 0; }
 .team__member:nth-child(2) { left: 5.02%;  top: 11.98%; --origin: 100% 100%; }
@@ -341,16 +349,17 @@
 /* --------------------------------------------------------------------------
    Emergence peaks — About › Team. Each portrait is the apex of a peak of dots
    that falls away at 45° from its top corners on a fixed grid (Rule 45). Peaks
-   overlap and bleed into each other; Magnetite marks the mix. The selected
-   member's peak is full strength; the others drop to 30%, like the portraits.
+   overlap and bleed into each other. Unselected peaks sit in the disabled grey;
+   the selected member's dots fill with their colour one by one (each dot's
+   --d delay grows with its distance from the portrait), Magnetite on mix dots.
    -------------------------------------------------------------------------- */
 /* Extends 12% past the group on the sides and below, so the outer slopes aren't cut off. */
 .emergence { position: absolute; inset: 0 -12% -12% -12%; pointer-events: none; }
 .emergence svg { display: block; width: 100%; height: 100%; }
-.emergence g { transition: opacity 250ms ease; }
-.emergence g[data-i] { opacity: 0.3; }
-.emergence g[data-i][data-active="true"] { opacity: 1; }
-.emergence g[data-mix] { opacity: 0.85; }
+.emergence rect { fill: var(--interactive-primary-disabled); }
+.emergence rect.m { fill: var(--text-disabled); }
+.emergence g[data-active="true"] rect { fill: var(--dot); transition: fill 0s linear var(--d, 0ms); }
+.emergence g[data-active="true"] rect.m { fill: var(--palette-magnetite-base); }
 .team__role { font-size: var(--type-scale-body-sm); line-height: 1.2; margin-top: var(--space-manual-2); }
 .team__text { font-size: var(--type-scale-body); line-height: 1.3; letter-spacing: -0.01em; }
 .team__text p + p { margin-top: 1em; }

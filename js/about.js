@@ -18,16 +18,15 @@
   ];
   // Each member's colour in the emergence peaks (expressive palette, in portrait order).
   const COLORS = ['--palette-mulberry-accent', '--palette-ember-accent', '--palette-lagoon-accent', '--palette-orchid-accent', '--palette-pollen-accent'];
-  const MIX = '--palette-magnetite-base';
   const PORTRAIT = 'assets/img/team-portrait.png';
   const DEFAULT = 2; // Figma shows Active=3 on load
 
   const list = document.querySelector('[data-team]');
   const bio = document.querySelector('[data-bio]');
 
-  list.innerHTML = TEAM.map((m, i) => `<li class="team__member">
+  list.innerHTML = TEAM.map((m, i) => `<li class="team__member" style="--member-color: var(${COLORS[i]})">
     <button class="team__btn" type="button" aria-pressed="false" data-i="${i}" aria-label="${esc(m.name)}, ${esc(m.role)}">
-      <img src="${PORTRAIT}" alt="" width="252" height="252" loading="lazy">
+      <span class="team__photo"><img src="${PORTRAIT}" alt="" width="252" height="252" loading="lazy"></span>
     </button></li>`).join('');
   const buttons = [...list.querySelectorAll('.team__btn')];
 
@@ -48,11 +47,15 @@
      Drawn behind the portraits on a fixed grid of square cells. Each portrait is the
      apex of its member's peak: from the portrait's top corners the peak widens by one
      cell per row, so its sides run at exactly 45°, down to the foot of the group.
-     Where peaks overlap, a dot belongs to one of them at random, or to Magnetite (the
-     mix), more so where more peaks meet. Cells under a portrait stay empty. Seeded, so
-     the same pattern draws on every visit; redrawn only when the grid size changes. */
+     Where peaks overlap, a dot belongs to one of them at random, or is a Magnetite "mix"
+     dot (more so where more peaks meet). Cells under a portrait stay empty. Seeded, so
+     the same pattern draws on every visit; redrawn only when the grid size changes.
+     Every dot starts in the disabled grey. When its member is selected, the member's dots
+     fill with their colour one by one, spreading out from the portrait (--d is each dot's
+     delay); the first fill waits until the group scrolls into view. */
   const band = document.querySelector('[data-emergence]');
-  let active = DEFAULT;
+  let active = -1;     // member whose peak is lit (-1 until the group has been seen)
+  let selected = DEFAULT;
   let drawnCols = 0;
   const seeded = (seed) => () => {
     seed = (seed + 0x6d2b79f5) | 0;
@@ -81,7 +84,6 @@
     const EDGE = cols * 0.1;
     const rand = seeded(45);
     const dots = TEAM.map(() => []);
-    const mix = [];
     for (let y = 0; y < rows; y++) {
       let prev = -1; // owner of the dot to the left (-1: empty)
       for (let x = 0; x < cols; x++) {
@@ -99,29 +101,51 @@
         // Short horizontal runs, like the woven threads; sparser further from the portraits.
         const on = rand() < (prev !== -1 ? 0.55 : 0.36) * Math.sqrt(strength);
         if (!on) { prev = -1; continue; }
-        let owner;
+        let owner, isMix = false;
         if (owners.length === 1) owner = owners[0];
-        else if (rand() < 0.08 * owners.length) owner = 'mix';
+        else if (rand() < 0.08 * owners.length) { owner = owners[Math.floor(rand() * owners.length)]; isMix = true; }
         else if (owners.includes(prev) && rand() < 0.6) owner = prev;
         else owner = owners[Math.floor(rand() * owners.length)];
-        (owner === 'mix' ? mix : dots[owner]).push(`<rect x="${x + 0.12}" y="${y + 0.12}" width="0.76" height="0.76"/>`);
-        prev = owner === 'mix' ? -1 : owner;
+        // Distance (in cells) from the owner's portrait, for the fill order.
+        const t = tiles[owner];
+        const dist = Math.max(t.l - cx, cx - t.r, cy - t.b, 0);
+        dots[owner].push({ x, y, dist, jitter: rand(), isMix });
+        prev = isMix ? -1 : owner;
       }
     }
-    band.innerHTML = `<svg viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="none" focusable="false">`
-      + dots.map((d, i) => `<g data-i="${i}" style="fill: var(${COLORS[i]})">${d.join('')}</g>`).join('')
-      + `<g data-mix style="fill: var(${MIX})">${mix.join('')}</g></svg>`;
+    // Fill timing: nearest dots first, spreading out over FILL ms, with a little jitter
+    // so it reads as dots arriving one by one rather than a wipe.
+    const FILL = 900, JITTER = 140;
+    const group = (d, i) => {
+      const far = Math.max(1, ...d.map((p) => p.dist));
+      return `<g data-i="${i}" style="--dot: var(${COLORS[i]})">` + d.map((p) => {
+        const ms = Math.round((p.dist / far) * FILL + p.jitter * JITTER);
+        return `<rect${p.isMix ? ' class="m"' : ''} x="${p.x + 0.12}" y="${p.y + 0.12}" width="0.76" height="0.76" style="--d:${ms}ms"/>`;
+      }).join('') + '</g>';
+    };
+    band.innerHTML = `<svg viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="none" focusable="false">${dots.map(group).join('')}</svg>`;
     markPeak();
   };
   const markPeak = () => band.querySelectorAll('g[data-i]').forEach((g) => g.dataset.active = String(Number(g.dataset.i) === active));
   // Tile positions are proportional, so the drawing only changes when the grid size does.
-  if (band) { drawPeaks(); new ResizeObserver(drawPeaks).observe(band); }
+  if (band) {
+    drawPeaks();
+    new ResizeObserver(drawPeaks).observe(band);
+    // First fill when the group is in view.
+    const reveal = () => { active = selected; markPeak(); };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); reveal(); }
+      }, { threshold: 0.35 });
+      io.observe(band.parentElement);
+    } else reveal();
+  }
 
   const show = (i) => {
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
     current.innerHTML = card(TEAM[i], i);
-    active = i;
-    if (band) markPeak();
+    selected = i;
+    if (band && active !== -1) { active = i; markPeak(); }
   };
 
   buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
