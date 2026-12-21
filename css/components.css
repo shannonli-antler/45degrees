@@ -303,12 +303,23 @@
 /* A selected portrait grows 25% from its outer corner (about 8% of the cluster
    width). Shift the group left by that much so it never covers the bio. */
 @media (min-width: 1024px) {
-  /* Nothing in the team row is sticky: the title, portraits and bio scroll as one block,
-     so the copy never slides past the portraits. To keep even the longest bio beside the
-     portraits on a desktop screen, the bio column is wider and set in the small body size. */
+  /* The left side (title and portrait grid) stays pinned while a long bio scrolls past
+     on the right; once the bio has been read through, everything leaves together.
+     A short bio is pinned with them (it is given the grid's height, so all three let go
+     at the same moment) and never drifts away from the portraits. */
   .team__stage { translate: -8% 0; }
   .team { grid-template-columns: minmax(0, 540fr) minmax(0, 420fr); }
   .team__text { font-size: var(--type-scale-body-sm); }
+  .team-section h2, .team__stage, .team__bio-current {
+    position: sticky; top: calc(var(--nav-height) + var(--space-manual-12)); align-self: start;
+  }
+  .team-section .split {
+    container-type: inline-size;
+    /* portrait grid height, from the split (318/546/432) and team (540/420) column ratios */
+    --team-w: calc((100cqi - 2 * var(--space-gap-2xl)) * 978 / 1296 + var(--space-gap-2xl));
+    --stage-h: calc((var(--team-w) - var(--space-manual-12)) * 540 / 960 * 668 / 637);
+  }
+  .team-section h2, .team__bio-current { min-height: var(--stage-h); }
 }
 .team__member { position: absolute; width: 31.7%; aspect-ratio: 1; }
 .team__btn {
