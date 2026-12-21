@@ -308,6 +308,17 @@
      at its foot. */
   .team__stage { translate: -8% 0; position: sticky; top: calc(var(--nav-height) + var(--space-manual-12)); align-self: start; }
   .team { align-items: stretch; }
+  /* The title and the selected bio travel with the portraits, so the text never scrolls
+     away while the portraits stay. A bio taller than the screen scrolls normally. */
+  .team-section h2, .team__bio-current { position: sticky; top: calc(var(--nav-height) + var(--space-manual-12)); align-self: start; }
+  /* Both are as tall as the portrait group (its height, from the split and team column
+     ratios), so all three let go and scroll away together at the end of the section. */
+  .team-section .split {
+    container-type: inline-size;
+    --team-w: calc((100cqi - 2 * var(--space-gap-2xl)) * 978 / 1296 + var(--space-gap-2xl));
+    --stage-h: calc((var(--team-w) - var(--space-manual-12)) * 668 / 958);
+  }
+  .team-section h2, .team__bio-current { min-height: var(--stage-h); }
 }
 .team__member { position: absolute; width: 31.7%; aspect-ratio: 1; }
 .team__btn {
@@ -316,12 +327,12 @@
   opacity: 0.3; filter: grayscale(1); transform-origin: var(--origin);
   transition: transform 350ms cubic-bezier(.2,.7,.2,1), opacity 250ms ease, filter 250ms ease;
 }
-/* The photo carries the 45° corner cut; the notch it leaves fills with the Pollen
-   accent (interactive/primary) when the member is selected. */
+/* The photo carries the 45° corner cut; the notch it leaves fills with the member's
+   colour when they are selected. */
 .team__photo { display: block; width: 100%; height: 100%; background: var(--background-surface-secondary); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
 .team__btn::before {
   content: ""; position: absolute; inset: 0;
-  background: var(--interactive-primary); clip-path: polygon(0 0, var(--cut) 0, 0 var(--cut));
+  background: var(--member-color); clip-path: polygon(0 0, var(--cut) 0, 0 var(--cut));
   opacity: 0; transition: opacity 150ms ease;
 }
 .team__btn img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }

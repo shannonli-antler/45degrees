@@ -24,7 +24,7 @@
   const list = document.querySelector('[data-team]');
   const bio = document.querySelector('[data-bio]');
 
-  list.innerHTML = TEAM.map((m, i) => `<li class="team__member">
+  list.innerHTML = TEAM.map((m, i) => `<li class="team__member" style="--member-color: var(${COLORS[i]})">
     <button class="team__btn" type="button" aria-pressed="false" data-i="${i}" aria-label="${esc(m.name)}, ${esc(m.role)}">
       <span class="team__photo"><img src="${PORTRAIT}" alt="" width="252" height="252" loading="lazy"></span>
     </button></li>`).join('');
@@ -78,42 +78,39 @@
       l: (dx + li.offsetLeft) / cell, t: li.offsetTop / cell,
       r: (dx + li.offsetLeft + li.offsetWidth) / cell, b: (li.offsetTop + li.offsetHeight) / cell,
     }));
-    // A peak thins out as it falls away from its portrait, gone by REACH tile-heights below
-    // its top; the field's sides and foot dissolve over EDGE cells instead of cutting off.
-    const REACH = 1.6;
-    const EDGE = cols * 0.1;
+    // Each peak reaches REACH portrait-heights below its portrait's top. Inside it, dots lie
+    // on 45° lines parallel to its sides (every third diagonal, the outermost being the
+    // side itself), so the group reads as nested 45° roofs rising to the portraits. A few
+    // loose dots sit between the lines, and both thin out towards the foot.
+    const REACH = 1.5;
+    const EDGE = cols * 0.05; // the field's own edges dissolve instead of cutting off
     const rand = seeded(45);
     const dots = TEAM.map(() => []);
+    const onLine = (k) => ((Math.round(k) % 3) + 3) % 3 === 0;
     for (let y = 0; y < rows; y++) {
-      let prev = -1; // owner of the dot to the left (-1: empty)
       for (let x = 0; x < cols; x++) {
         const cx = x + 0.5, cy = y + 0.5;
-        if (tiles.some((t) => cx > t.l && cx < t.r && cy > t.t && cy < t.b)) { prev = -1; continue; }
-        const owners = [];
-        let strength = 0;
-        tiles.forEach((t, i) => {
+        if (tiles.some((t) => cx > t.l && cx < t.r && cy > t.t && cy < t.b)) continue;
+        const owners = tiles.flatMap((t, i) => {
           const below = cy - t.t;
-          const fade = 1 - below / (REACH * (t.b - t.t));
-          if (below >= 0 && fade > 0 && cx >= t.l - below && cx <= t.r + below) { owners.push(i); strength = Math.max(strength, fade); }
+          return below >= 0 && below <= REACH * (t.b - t.t) && cx >= t.l - below && cx <= t.r + below ? [i] : [];
         });
-        if (!owners.length) { prev = -1; continue; }
-        strength *= Math.min(1, Math.min(cx, cols - cx, rows - cy) / EDGE);
-        // Short horizontal runs, like the woven threads; sparser further from the portraits.
-        const on = rand() < (prev !== -1 ? 0.55 : 0.36) * Math.sqrt(strength);
-        if (!on) { prev = -1; continue; }
-        let owner, isMix = false;
-        if (owners.length === 1) owner = owners[0];
-        else if (rand() < 0.08 * owners.length) { owner = owners[Math.floor(rand() * owners.length)]; isMix = true; }
-        else if (owners.includes(prev) && rand() < 0.6) owner = prev;
-        else owner = owners[Math.floor(rand() * owners.length)];
-        // Distance (in cells) from the owner's portrait, for the fill order.
+        if (!owners.length) continue;
+        // Where peaks overlap they bleed: a dot belongs to one of them, or is a mix dot.
+        const owner = owners[Math.floor(rand() * owners.length)];
+        const isMix = owners.length > 1 && rand() < 0.1 * owners.length;
         const t = tiles[owner];
-        const dist = Math.max(t.l - cx, cx - t.r, cy - t.b, 0);
-        dots[owner].push({ x, y, dist, jitter: rand(), isMix });
-        prev = isMix ? -1 : owner;
+        const below = cy - t.t;
+        const left = cx < (t.l + t.r) / 2;
+        const line = left ? onLine(x + y + 1 - t.l - t.t) : onLine(x - y - t.r + t.t);
+        const foot = 1 - below / (REACH * (t.b - t.t));
+        const edge = Math.min(1, Math.min(cx, cols - cx, rows - cy) / EDGE);
+        if (rand() >= (line ? 0.95 * Math.min(1, 0.4 + foot) : 0.04 * foot) * edge) continue;
+        // Fill order: down the slopes from the apex, one row at a time.
+        dots[owner].push({ x, y, dist: Math.max(0, below), jitter: rand(), isMix });
       }
     }
-    // Fill timing: nearest dots first, spreading out over FILL ms, with a little jitter
+    // Fill timing: from the apex down the 45° slopes over FILL ms, with a little jitter
     // so it reads as dots arriving one by one rather than a wipe.
     const FILL = 900, JITTER = 140;
     const group = (d, i) => {
