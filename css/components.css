@@ -361,16 +361,16 @@
 /* --------------------------------------------------------------------------
    Emergence peaks — About › Team. Each portrait is the apex of a peak of dots
    that falls away at 45° from its top corners on a fixed grid (Rule 45); the
-   peaks' 45° outline is the field's shape. Grey (disabled) until the group is
-   seen; the selected member's colour then fills every dot one by one from their
-   portrait outwards (each dot's --d delay, set in js/about.js).
+   peaks' 45° outline is the field's shape. All grey (disabled); the selected
+   member's own peak fills with their colour one dot at a time from the portrait
+   down its slopes (data-on and each dot's --d delay, set in js/about.js).
    -------------------------------------------------------------------------- */
 /* The field reaches well past the group to the left and below so the outer slopes run
    out on their own; on the right it stops just past the group, clear of the bio. */
 .emergence { position: absolute; inset: 0 -6% -30% -32%; pointer-events: none; }
 .emergence svg { display: block; width: 100%; height: 100%; }
 .emergence rect { fill: var(--interactive-primary-disabled); }
-.emergence svg[data-lit] rect { fill: var(--dot); transition: fill 0s linear var(--d, 0ms); }
+.emergence svg[data-lit] rect[data-on] { fill: var(--dot); transition: fill 0s linear var(--d, 0ms); }
 .team__role { font-size: var(--type-scale-body-sm); line-height: 1.2; margin-top: var(--space-manual-2); }
 .team__text { font-size: var(--type-scale-body); line-height: 1.3; letter-spacing: -0.01em; }
 .team__text p + p { margin-top: 1em; }

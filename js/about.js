@@ -46,13 +46,14 @@
   /* ---------- Emergence peaks ----------
      Drawn behind the portraits on a fixed grid of square cells. Each portrait is the
      apex of a peak: from the portrait's top corners it widens by one cell per row, so
-     its sides run at exactly 45°, down to REACH portrait-heights below. Inside, dots lie
-     on every third 45° diagonal parallel to the sides (the side itself is one), so the
-     whole field reads as nested 45° roofs; their outline is the field's shape, not a box.
+     its sides run at exactly 45°, all the way down to the field's foot. As in the
+     reference graphic ([i] 45 Degree Digital Design, node 10847:6193), the inside is an
+     even speckle of dots in short horizontal runs, so each peak reads as a solid 45°
+     triangle; their outline is the field's shape, not a box.
      Cells under a portrait stay empty. Seeded, so the same pattern draws on every visit.
-     The field is grey (disabled) until the group is seen. Selecting a member fills every
-     dot with their colour one by one, starting at their portrait and spreading in 45°
-     diamond fronts (each dot's --d delay is its row + column distance from the portrait). */
+     Peaks overlap; a dot belongs to every peak it lies in. The field is grey (disabled);
+     selecting a member fills their own peak, the whole 45° cut, with their colour, one dot
+     at a time from the portrait down its slopes (each dot's --d delay); the rest stays grey. */
   const band = document.querySelector('[data-emergence]');
   let lit = -1;        // member whose colour fills the field (-1 until the group has been seen)
   let selected = DEFAULT;
@@ -81,28 +82,29 @@
       l: dx + li.offsetLeft / cell, t: dy + li.offsetTop / cell,
       r: dx + (li.offsetLeft + li.offsetWidth) / cell, b: dy + (li.offsetTop + li.offsetHeight) / cell,
     }));
-    const REACH = 1.3;
     const EDGE = 6; // cells over which the field's own edges dissolve, where a slope meets one
     const rand = seeded(45);
-    const onLine = (k) => ((Math.round(k) % 3) + 3) % 3 === 0;
     points = [];
     for (let y = 0; y < rows; y++) {
+      let prev = false; // dot to the left
       for (let x = 0; x < cols; x++) {
         const cx = x + 0.5, cy = y + 0.5;
         if (tiles.some((t) => cx > t.l && cx < t.r && cy > t.t && cy < t.b)) continue;
-        const owners = tiles.filter((t) => {
+        const owners = [];
+        let foot = 0;
+        tiles.forEach((t, i) => {
           const below = cy - t.t;
-          return below >= 0 && below <= REACH * (t.b - t.t) && cx >= t.l - below && cx <= t.r + below;
+          if (below < 0 || cx < t.l - below || cx > t.r + below) return;
+          owners.push(i);
+          foot = Math.max(foot, 1 - below / (rows - t.t));
         });
-        if (!owners.length) continue;
-        // Where peaks overlap, the dot follows one of them, so their lines cross and bleed.
-        const t = owners[Math.floor(rand() * owners.length)];
-        const below = cy - t.t;
-        const line = cx < (t.l + t.r) / 2 ? onLine(x + y + 1 - t.l - t.t) : onLine(x - y - t.r + t.t);
-        const foot = 1 - below / (REACH * (t.b - t.t));
+        if (!owners.length) { prev = false; continue; }
         const edge = Math.min(1, Math.min(cx, cols - cx, rows - cy) / EDGE);
-        if (rand() >= (line ? 0.95 * Math.min(1, 0.45 + foot) : 0.04 * foot) * edge) continue;
-        points.push({ x, y, jitter: rand() });
+        // Even speckle (denser where peaks overlap), thinning only slightly towards the foot.
+        const p = Math.min(0.7, (prev ? 0.5 : 0.34) * (1 + 0.25 * (owners.length - 1))) * (0.7 + 0.3 * foot) * edge;
+        prev = rand() < p;
+        if (!prev) continue;
+        points.push({ x, y, owners, jitter: rand() });
       }
     }
     band.innerHTML = `<svg viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="none" focusable="false">`
@@ -110,8 +112,8 @@
       + '</svg>';
     if (lit !== -1) fill(lit, true);
   };
-  // Fill the field with member i's colour, one dot at a time from their portrait outwards.
-  const FILL = 1100, JITTER = 120;
+  // Fill member i's peak with their colour, one dot at a time from the portrait down its slopes.
+  const FILL = 1000, JITTER = 120;
   const fill = (i, instant = false) => {
     const svg = band.querySelector('svg');
     if (!svg) return;
@@ -121,11 +123,14 @@
       const cx = p.x + 0.5, cy = p.y + 0.5;
       return Math.max(t.l - cx, 0, cx - t.r) + Math.max(t.t - cy, 0, cy - t.b);
     });
-    const far = Math.max(1, ...dist);
+    const far = Math.max(1, ...points.map((p, k) => (p.owners.includes(i) ? dist[k] : 0)));
     svg.removeAttribute('data-lit');             // back to grey at once
     svg.style.setProperty('--dot', `var(${COLORS[i]})`);
-    [...svg.children].forEach((r, k) => r.style.setProperty('--d',
-      instant ? '0ms' : `${Math.round((dist[k] / far) * FILL + points[k].jitter * JITTER)}ms`));
+    [...svg.children].forEach((r, k) => {
+      const mine = points[k].owners.includes(i);
+      r.toggleAttribute('data-on', mine);
+      r.style.setProperty('--d', instant || !mine ? '0ms' : `${Math.round((dist[k] / far) * FILL + points[k].jitter * JITTER)}ms`);
+    });
     void svg.getBoundingClientRect();            // commit the grey before the fill starts
     svg.setAttribute('data-lit', '');
   };
