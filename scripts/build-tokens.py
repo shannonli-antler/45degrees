@@ -15,7 +15,18 @@ SRC = ROOT / "tokens" / "figma-variables.json"
 OUT = ROOT / "css" / "tokens.css"
 
 # Breakpoints that map Figma's responsive modes to CSS.
-BREAKPOINTS = {"Tablet": "(max-width: 1023px)", "Mobile": "(max-width: 639px)"}
+# Same switch points as the Red Antler Starter System: Tablet below 1024, Mobile below 768.
+BREAKPOINTS = {"Tablet": "(max-width: 1023px)", "Mobile": "(max-width: 767px)"}
+
+# Theme and brand attributes follow the Starter System:
+#   data-theme="dark|light"       on <html> or any section
+#   data-brand="brand-1|brand-2"  brand-1 is the Figma mode "45 Degrees" (default)
+BRAND_KEYS = {"45 Degrees": "brand-1", "Brand 2": "brand-2"}
+# Semantic colour aliases role/* brand variables, so it is re-declared wherever
+# data-brand or data-theme is set; that way a nested brand or theme resolves correctly.
+LIGHT_SEL = (':root,\n[data-theme="light"],\n[data-brand]:not([data-theme="dark"]),\n'
+             '[data-theme="light"] [data-brand]:not([data-theme="dark"])')
+DARK_SEL = ('[data-theme="dark"],\n[data-theme="dark"] [data-brand]:not([data-theme="light"])')
 
 # Brand typefaces are licensed. Fallbacks follow the brand guidelines
 # (Typography Fallbacks slide): Georgia for the serif, Arial for the sans.
@@ -80,19 +91,19 @@ def main():
         return rows
 
     # 1. Brand palette (08 - Brands). "45 Degrees" is the default brand.
-    out.append("/* 08 · Brand palette — default brand: 45 Degrees */")
-    out.append(block(":root", rows_for("08 - Brands", "45 Degrees")))
+    out.append("/* 08 · Brand palette — default brand: 45 Degrees (data-brand=\"brand-1\") */")
+    out.append(block(f':root,\n[data-brand="{BRAND_KEYS["45 Degrees"]}"]', rows_for("08 - Brands", "45 Degrees")))
     out.append("")
     # 2. Primitives
     out.append("/* 01 · Primitives */")
     out.append(block(":root", rows_for("01 - Primitives", "Value")))
     out.append("")
     # 3. Semantic colour — Light is default; Dark is opt-in (not yet designed for pages)
-    out.append("/* 02 · Semantic colour — Light (default) */")
-    out.append(block(":root", rows_for("02 - Color (Semantic)", "Light")))
+    out.append("/* 02 · Semantic colour — Light (default; also data-theme=\"light\") */")
+    out.append(block(LIGHT_SEL, rows_for("02 - Color (Semantic)", "Light")))
     out.append("")
-    out.append("/* 02 · Semantic colour — Dark (opt-in via data-color-mode=\"dark\"; not yet approved for pages) */")
-    out.append(block('[data-color-mode="dark"]', rows_for("02 - Color (Semantic)", "Dark")))
+    out.append("/* 02 · Semantic colour — Dark (opt-in via data-theme=\"dark\"; not yet approved for pages) */")
+    out.append(block(DARK_SEL, rows_for("02 - Color (Semantic)", "Dark")))
     out.append("")
     # 4. Responsive collections
     for coll in ["03 - Typography", "04 - Spacing", "05 - Sizing"]:
@@ -120,10 +131,11 @@ def main():
     out.append(block(":root", ev))
     out.append("")
     # 7. Secondary brand (kept so multi-brand theming stays testable)
-    out.append("/* 08 · Brand palette — Brand 2 (theming test only) */")
-    b2 = [(n, v) for n, v in rows_for("08 - Brands", "Brand 2")
-          if dict(rows_for("08 - Brands", "45 Degrees")).get(n) != v]
-    out.append(block('[data-brand="brand-2"]', b2))
+    out.append("/* 08 · Brand palette — Brand 2 (data-brand=\"brand-2\"; theming test only) */")
+    # Emit every row, not only the ones that differ: an alias such as
+    # role/primary = {brand/500} must be re-declared here to pick up this brand's ramp.
+    b2 = rows_for("08 - Brands", "Brand 2")
+    out.append(block(f'[data-brand="{BRAND_KEYS["Brand 2"]}"]', b2))
     out.append("")
 
     OUT.write_text("\n".join(out))

@@ -4,8 +4,9 @@
    DO NOT EDIT BY HAND. Change the Figma variable, re-export, re-run the build.
    ========================================================================== */
 
-/* 08 · Brand palette — default brand: 45 Degrees */
-:root {
+/* 08 · Brand palette — default brand: 45 Degrees (data-brand="brand-1") */
+:root,
+[data-brand="brand-1"] {
   --brand-50: #fffdeb;
   --brand-100: #fff9cc;
   --brand-200: var(--palette-pollen-200);
@@ -207,8 +208,11 @@
   --color-data-highlight: var(--palette-pollen-accent);
 }
 
-/* 02 · Semantic colour — Light (default) */
-:root {
+/* 02 · Semantic colour — Light (default; also data-theme="light") */
+:root,
+[data-theme="light"],
+[data-brand]:not([data-theme="dark"]),
+[data-theme="light"] [data-brand]:not([data-theme="dark"]) {
   --background-canvas: var(--color-neutral-0);
   --background-surface: var(--palette-core-pearl);
   --background-surface-secondary: var(--color-neutral-100);
@@ -260,8 +264,9 @@
   --interactive-on-secondary: var(--role-on-secondary);
 }
 
-/* 02 · Semantic colour — Dark (opt-in via data-color-mode="dark"; not yet approved for pages) */
-[data-color-mode="dark"] {
+/* 02 · Semantic colour — Dark (opt-in via data-theme="dark"; not yet approved for pages) */
+[data-theme="dark"],
+[data-theme="dark"] [data-brand]:not([data-theme="light"]) {
   --background-canvas: var(--color-neutral-1000);
   --background-surface: var(--color-neutral-900);
   --background-surface-secondary: var(--color-neutral-800);
@@ -396,7 +401,7 @@
 }
 
 /* 03 · Typography — Mobile */
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   :root {
     --font-size-caption: 11px;
     --font-size-body-sm: 13px;
@@ -547,7 +552,7 @@
 }
 
 /* 04 · Spacing — Mobile */
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   :root {
     --space-manual-5: 16px;
     --space-manual-6: 18px;
@@ -631,7 +636,7 @@
 }
 
 /* 05 · Sizing — Mobile */
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   :root {
     --layout-content-min: 280px;
     --grid-span-8-min: 342px;
@@ -704,7 +709,7 @@
   --elevation-lg: 0 var(--shadow-lg-y) var(--shadow-lg-blur) var(--shadow-lg-spread) var(--shadow-lg-color);
 }
 
-/* 08 · Brand palette — Brand 2 (theming test only) */
+/* 08 · Brand palette — Brand 2 (data-brand="brand-2"; theming test only) */
 [data-brand="brand-2"] {
   --brand-50: #f5f6f1;
   --brand-100: #e6e7db;
@@ -736,12 +741,56 @@
   --tertiary-700: #be123c;
   --tertiary-800: #9f1239;
   --tertiary-900: #881337;
+  --role-primary: var(--brand-500);
+  --role-primary-hover: var(--brand-600);
+  --role-primary-active: var(--brand-700);
   --role-on-primary: var(--color-neutral-0);
   --role-link-light: var(--brand-800);
   --role-link-dark: var(--brand-300);
   --role-focus-light: var(--brand-700);
   --role-focus-dark: var(--brand-400);
   --role-wash-light: var(--brand-50);
+  --role-wash-dark: var(--brand-900);
+  --palette-core-white: #ffffff;
+  --palette-core-pearl: #faf4e7;
+  --palette-core-black: #000000;
+  --palette-core-cirrus: #cfe0f5;
+  --palette-core-pollen: #ffe14d;
+  --palette-magnetite-200: #efefef;
+  --palette-magnetite-400: #ababab;
+  --palette-magnetite-600: #737373;
+  --palette-magnetite-base: #1d1d1d;
+  --palette-pearl-200: #faf4e7;
+  --palette-pearl-400: #b5a896;
+  --palette-pearl-600: #7b6f5d;
+  --palette-pearl-base: #473e31;
+  --palette-lagoon-200: #cfe0f5;
+  --palette-lagoon-400: #6baef9;
+  --palette-lagoon-600: #2f6fce;
+  --palette-lagoon-base: #23408e;
+  --palette-lagoon-accent: #1d88f0;
+  --palette-mulberry-200: #ffd7e2;
+  --palette-mulberry-400: #ea8fac;
+  --palette-mulberry-600: #c43d76;
+  --palette-mulberry-base: #712544;
+  --palette-mulberry-accent: #a6466b;
+  --palette-orchid-200: #ffd3fa;
+  --palette-orchid-400: #dc8bd6;
+  --palette-orchid-600: #a74bae;
+  --palette-orchid-base: #62286d;
+  --palette-orchid-accent: #f474ed;
+  --palette-pollen-200: #f3e0ab;
+  --palette-pollen-400: #d8a00c;
+  --palette-pollen-600: #a56006;
+  --palette-pollen-base: #623f00;
+  --palette-pollen-accent: #ffe14d;
+  --palette-ember-200: #fed9d0;
+  --palette-ember-400: #fd896d;
+  --palette-ember-600: #cf3a05;
+  --palette-ember-base: #7f1900;
+  --palette-ember-accent: #fa4715;
   --role-secondary: var(--secondary-100);
+  --role-secondary-hover: var(--secondary-200);
   --role-secondary-active: var(--secondary-300);
+  --role-on-secondary: var(--color-neutral-1000);
 }
