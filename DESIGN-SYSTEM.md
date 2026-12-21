@@ -400,7 +400,8 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 ## Appendix A: File map
 
 ```
-index.html            Preview hub + system at a glance
+index.html            Site root: redirects to about.html (About is the default page for now)
+preview.html          Preview hub + system at a glance (not linked from the site)
 about.html            About page
 news.html             News / Institute page
 publication.html      Publication (white paper) template
