@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.6 · Draft · December 2026
+> **Status:** v0.7 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -237,6 +237,7 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 | Pattern stamp / strip | 45D-xxxx | `.pattern`, `.pattern-strip` | none | `alt=""` and `data-pattern-id` |
 | Index tag | Tag (Founding Principles) | `.index-tag` | none | Decorative number (`aria-hidden`). The heading carries "Principle N:" for screen readers. Cirrus fill with the 45° cut. |
 | Activity | Wider work › Activities | `.activity` | none | Art is decorative; label is an `<h3>` |
+| Emergence peaks | (new; after the reference graphic in "[i] 45 Degree Digital Design", node 10847:6193) | `.emergence`, `.team__swatch` | selected member's peak 100%, others 30%, mix (Magnetite) 85% | Decorative SVG (`aria-hidden`); the portraits stay the only control. One peak per team member on a fixed grid, sides at exactly 45° (one column per row), bleeding into neighbours toward the base, where Magnetite marks the mix. Colours from the expressive palette in portrait order (Mulberry, Ember, Lagoon, Orchid, Pollen); the bio name carries the member's colour as a small square. Seeded, so the pattern is the same on every visit; grid is 160 / 110 / 60 columns on desktop / tablet / mobile. Sits full-bleed at the end of the team section, flush with the footer. |
 | Team explorer | Team grid (Active=1…5) | `.team`, `.team__btn`, `.team__bio` | inactive 30% / hover 60% / selected 100% scaled ×1.25 from its outer corner | Portraits are toggle buttons (`aria-pressed`) named "Name, Role". Arrow keys move between them. The bio region is `aria-live`. Bios always show in full (no truncation). Every bio is rendered hidden in the same grid cell, so the bio box is as tall as the longest one and switching members never shifts the page. On desktop the portrait group sits 8% left so a selected portrait never covers the bio. |
 
 **Component rules**
@@ -391,6 +392,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.7 | 2026-12-20 | New component: emergence peaks at the end of the About team section, one 45° peak per member, linked to the team explorer selection; member colour square beside the bio name. Team section bottom padding replaced by the peaks' top margin. |
 | 0.6 | 2026-12-20 | About: "Ever upwards" stair built from two auto columns so "upwards" starts exactly where "Ever" ends. Team explorer: portrait group shifted left on desktop so the selected portrait clears the bio; bios always show in full ("Read full bio" removed); bio box keeps one height for every member. |
 | 0.5 | 2026-12-20 | About intro fits the first screen: the line art scales with the viewport so the headline and full manifesto show on landing (§7.3). |
 | 0.4 | 2026-12-20 | Lenis smooth scrolling on all pages (§4): script tag before `js/site.js`, Lenis rules in `css/base.css`, anchor handling with nav offset, off under reduced motion, `data-lenis-prevent` on the Publication sidebar. |

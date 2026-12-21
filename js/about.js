@@ -16,6 +16,9 @@
     { name: 'Alejandro Lopez-Lira', role: 'Partner, Global Head of AI and Quantitative Research', bio: TBD },
     { name: 'Samuel D. Koyfman', role: 'Head of Trading', bio: TBD },
   ];
+  // Each member's colour in the emergence peaks (expressive palette, in portrait order).
+  const COLORS = ['--palette-mulberry-accent', '--palette-ember-accent', '--palette-lagoon-accent', '--palette-orchid-accent', '--palette-pollen-accent'];
+  const MIX = '--palette-magnetite-base';
   const PORTRAIT = 'assets/img/team-portrait.png';
   const DEFAULT = 2; // Figma shows Active=3 on load
 
@@ -29,8 +32,8 @@
   const buttons = [...list.querySelectorAll('.team__btn')];
 
   // Full bio, never truncated.
-  const card = (m) => `<div>
-        <h3 class="t-h3 team__name">${esc(m.name)}</h3>
+  const card = (m, i) => `<div>
+        <h3 class="t-h3 team__name"><span class="team__swatch" style="background: var(${COLORS[i]})" aria-hidden="true"></span>${esc(m.name)}</h3>
         <p class="team__role">${esc(m.role)}</p>
       </div>
       <div class="team__text">${m.bio.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`;
@@ -38,12 +41,65 @@
   // Hidden copies of every bio share the visible bio's grid cell, so the box is always
   // as tall as the longest one and the page doesn't shift when the selection changes.
   bio.innerHTML = `<div class="team__bio-current" aria-live="off"></div>`
-    + TEAM.map((m) => `<div class="team__bio-sizer" aria-hidden="true">${card(m)}</div>`).join('');
+    + TEAM.map((m, i) => `<div class="team__bio-sizer" aria-hidden="true">${card(m, i)}</div>`).join('');
   const current = bio.querySelector('.team__bio-current');
+
+  /* ---------- Emergence peaks ----------
+     A fixed grid; each member's peak has its apex at the top and widens by one column
+     per row, so its sides run at exactly 45°. Where peaks overlap, a dot belongs to one
+     of them at random, or to Magnetite (the mix), which grows with depth. Seeded, so the
+     same pattern draws on every visit; redrawn only when the grid size changes. */
+  const band = document.querySelector('[data-emergence]');
+  let active = DEFAULT;
+  let drawnCols = 0;
+  const seeded = (seed) => () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const drawPeaks = () => {
+    const w = band.clientWidth;
+    const cols = w >= 1024 ? 160 : w >= 768 ? 110 : 60;
+    if (cols === drawnCols) return;
+    drawnCols = cols;
+    const rows = Math.round(cols * (cols < 100 ? 0.4 : 0.3)); // taller on phones so the peaks read
+    const span = cols / TEAM.length;
+    const rand = seeded(45);
+    const dots = TEAM.map(() => []);
+    const mix = [];
+    for (let y = 0; y < rows; y++) {
+      const depth = y / rows;
+      let prev = -1; // owner of the dot to the left (-1: empty)
+      for (let x = 0; x < cols; x++) {
+        const owners = [];
+        TEAM.forEach((_, i) => { if (Math.abs(x + 0.5 - (i + 0.5) * span) <= y + 1) owners.push(i); });
+        if (!owners.length) { prev = -1; continue; }
+        // Short horizontal runs, like the woven threads; slightly denser toward the base.
+        const on = prev !== -1 ? rand() < 0.55 : rand() < 0.34 + 0.14 * depth;
+        if (!on) { prev = -1; continue; }
+        let owner;
+        if (owners.length === 1) owner = owners[0];
+        else if (rand() < 0.12 + 0.3 * depth) owner = 'mix';
+        else if (owners.includes(prev) && rand() < 0.6) owner = prev;
+        else owner = owners[Math.floor(rand() * owners.length)];
+        (owner === 'mix' ? mix : dots[owner]).push(`<rect x="${x + 0.12}" y="${y + 0.12}" width="0.76" height="0.76"/>`);
+        prev = owner === 'mix' ? -1 : owner;
+      }
+    }
+    band.innerHTML = `<svg viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="xMidYMax meet" focusable="false">`
+      + dots.map((d, i) => `<g data-i="${i}" style="fill: var(${COLORS[i]})">${d.join('')}</g>`).join('')
+      + `<g data-mix style="fill: var(${MIX})">${mix.join('')}</g></svg>`;
+    markPeak();
+  };
+  const markPeak = () => band.querySelectorAll('g[data-i]').forEach((g) => g.dataset.active = String(Number(g.dataset.i) === active));
+  if (band) { drawPeaks(); new ResizeObserver(drawPeaks).observe(band); }
 
   const show = (i) => {
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-    current.innerHTML = card(TEAM[i]);
+    current.innerHTML = card(TEAM[i], i);
+    active = i;
+    if (band) markPeak();
   };
 
   buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
