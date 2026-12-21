@@ -8,10 +8,11 @@ Static build (no build step) of the 45 Degrees site from the Figma file "[i] 45 
 
 | File | Page |
 |---|---|
-| `index.html` | Preview hub + system at a glance |
+| `index.html` | Site root: sends visitors to About (the default page for now) |
 | `about.html` | About |
 | `news.html` | News / Institute |
 | `publication.html` | Publication (white paper) template |
+| `preview.html` | Preview hub + system at a glance (not linked from the site) |
 
 ## Run locally
 
@@ -19,7 +20,7 @@ No build step is needed for the pages. Serve the folder so relative paths resolv
 
 ```sh
 python3 -m http.server 8000
-# open http://localhost:8000
+# open http://localhost:8000 (opens About; the preview hub is /preview.html)
 ```
 
 ## Runtime dependencies
