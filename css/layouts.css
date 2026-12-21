@@ -106,8 +106,23 @@
 }
 
 /* About · Intro ------------------------------------------------------------- */
-.about-intro { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-manual-6); padding-block: var(--space-manual-1) var(--space-section-lg); }
-.about-intro__art { width: min(453.6px, 80%); mix-blend-mode: multiply; }
+/* The whole intro (line, headline, manifesto) fills the first screen below the nav,
+   so nothing is cut off on landing. The line art takes the height the copy leaves
+   (contained at its Figma size, never below --space-manual-24); if the copy alone is
+   taller than the screen, the section grows to fit it. */
+.about-intro {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-manual-6);
+  box-sizing: content-box;
+  height: calc(100svh - var(--nav-height) - var(--space-manual-1) - var(--space-manual-8));
+  min-height: min-content;
+  padding-block: var(--space-manual-1) var(--space-section-lg);
+}
+.about-intro__art {
+  flex: 1 1 0; min-height: var(--space-manual-24);
+  width: min(453.6px, 80%); contain: size; object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.about-intro__copy { flex: none; }
 .about-intro__copy { display: flex; flex-direction: column; align-items: center; gap: var(--space-manual-12); max-width: 760px; }
 /* "Ever upwards" climbs: second word sits one line up and to the right. */
 .stair { display: grid; justify-items: start; }

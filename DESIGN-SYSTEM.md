@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.4 · Draft · December 2026
+> **Status:** v0.5 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -263,6 +263,7 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 ### 7.3 About (`about.html`)
 1. **Navigation** · 2. **Intro**: rising 45° gradient line, H1 "Ever upwards" set as a stair (the second word climbs one line up and to the right), eyebrow "Manifesto", centred body ≤ 760px · 3. **Founding Principles** (split grid: index tag │ H3 title + ant art │ text, separated by rules) · 4. **Wider work** (title │ lede; then three activities across columns 2–3) · 5. **Team explore** (title │ constellation of five portraits + bio) · 6. **Footer**.
 
+- The intro fills the first screen below the nav, so the line, headline and manifesto are all visible on landing. The line art scales down to make room (never below `--space-manual-24`); if the copy alone is taller than the screen, the section grows.
 - Team data lives in `js/about.js`; replace the placeholder portraits and bios there.
 - On mobile, principles stack as number, title, text, art, so the text stays with its title.
 
@@ -390,6 +391,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.5 | 2026-12-20 | About intro fits the first screen: the line art scales with the viewport so the headline and full manifesto show on landing (§7.3). |
 | 0.4 | 2026-12-20 | Lenis smooth scrolling on all pages (§4): script tag before `js/site.js`, Lenis rules in `css/base.css`, anchor handling with nav offset, off under reduced motion, `data-lenis-prevent` on the Publication sidebar. |
 | 0.3 | 2026-12-20 | **Breaking:** aligned with the Red Antler Starter System. Dark mode moves from `data-color-mode="dark"` to `data-theme="dark"` (plus `data-theme="light"`). The default brand also answers to `data-brand="brand-1"`. Mobile breakpoint moves from < 640 to < 768, so 640–767px now gets the mobile layout. Token build (`scripts/build-tokens.py`) updated and `css/tokens.css` regenerated. Fix: `data-brand="brand-2"` didn't change `interactive/primary` because unchanged aliases such as `role/primary` weren't re-declared; the Brand 2 block now emits every variable. |
 | 0.2 | 2026-12-20 | About page. New components: index tag, activity, team explorer. New layout: editorial split grid. About gutter aligned to Institute (48px). About type normalised to system styles. Open decisions 13–18. |
