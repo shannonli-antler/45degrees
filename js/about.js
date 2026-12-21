@@ -45,18 +45,20 @@
 
   /* ---------- Emergence peaks ----------
      Drawn behind the portraits on a fixed grid of square cells. Each portrait is the
-     apex of its member's peak: from the portrait's top corners the peak widens by one
-     cell per row, so its sides run at exactly 45°, down to the foot of the group.
-     Where peaks overlap, a dot belongs to one of them at random, or is a Magnetite "mix"
-     dot (more so where more peaks meet). Cells under a portrait stay empty. Seeded, so
-     the same pattern draws on every visit; redrawn only when the grid size changes.
-     Every dot starts in the disabled grey. When its member is selected, the member's dots
-     fill with their colour one by one, spreading out from the portrait (--d is each dot's
-     delay); the first fill waits until the group scrolls into view. */
+     apex of a peak: from the portrait's top corners it widens by one cell per row, so
+     its sides run at exactly 45°, down to REACH portrait-heights below. Inside, dots lie
+     on every third 45° diagonal parallel to the sides (the side itself is one), so the
+     whole field reads as nested 45° roofs; their outline is the field's shape, not a box.
+     Cells under a portrait stay empty. Seeded, so the same pattern draws on every visit.
+     The field is grey (disabled) until the group is seen. Selecting a member fills every
+     dot with their colour one by one, starting at their portrait and spreading in 45°
+     diamond fronts (each dot's --d delay is its row + column distance from the portrait). */
   const band = document.querySelector('[data-emergence]');
-  let active = -1;     // member whose peak is lit (-1 until the group has been seen)
+  let lit = -1;        // member whose colour fills the field (-1 until the group has been seen)
   let selected = DEFAULT;
-  let drawnCols = 0;
+  let drawn = '';
+  let points = [];     // dots in cell units
+  let tiles = [];      // portrait boxes in cell units
   const seeded = (seed) => () => {
     seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -64,72 +66,75 @@
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   const drawPeaks = () => {
-    const W = band.clientWidth, H = band.clientHeight;
-    if (!W || !H) return;
-    const cols = W >= 700 ? 100 : W >= 500 ? 80 : 60;
-    if (cols === drawnCols) return;
-    drawnCols = cols;
-    const cell = W / cols;
-    const rows = Math.round(H / cell);
-    // Portrait tiles in cell units (unscaled layout boxes), relative to the dot field,
-    // which starts left of the group by the CSS overhang.
-    const dx = list.getBoundingClientRect().left - band.getBoundingClientRect().left;
-    const tiles = [...list.children].map((li) => ({
-      l: (dx + li.offsetLeft) / cell, t: li.offsetTop / cell,
-      r: (dx + li.offsetLeft + li.offsetWidth) / cell, b: (li.offsetTop + li.offsetHeight) / cell,
+    const W = band.clientWidth, H = band.clientHeight, G = list.clientWidth;
+    if (!W || !H || !G) return;
+    // Cell size follows the portrait group, so the dots keep their size however far the
+    // field reaches past it.
+    const cell = G / (G >= 560 ? 80 : G >= 400 ? 64 : 48);
+    const cols = Math.round(W / cell), rows = Math.round(H / cell);
+    const key = `${cols}x${rows}`;
+    if (key === drawn) return;
+    drawn = key;
+    const box = band.getBoundingClientRect(), group = list.getBoundingClientRect();
+    const dx = (group.left - box.left) / cell, dy = (group.top - box.top) / cell;
+    tiles = [...list.children].map((li) => ({
+      l: dx + li.offsetLeft / cell, t: dy + li.offsetTop / cell,
+      r: dx + (li.offsetLeft + li.offsetWidth) / cell, b: dy + (li.offsetTop + li.offsetHeight) / cell,
     }));
-    // Each peak reaches REACH portrait-heights below its portrait's top. Inside it, dots lie
-    // on 45° lines parallel to its sides (every third diagonal, the outermost being the
-    // side itself), so the group reads as nested 45° roofs rising to the portraits. A few
-    // loose dots sit between the lines, and both thin out towards the foot.
-    const REACH = 1.5;
-    const EDGE = cols * 0.05; // the field's own edges dissolve instead of cutting off
+    const REACH = 1.3;
+    const EDGE = 6; // cells over which the field's own edges dissolve, where a slope meets one
     const rand = seeded(45);
-    const dots = TEAM.map(() => []);
     const onLine = (k) => ((Math.round(k) % 3) + 3) % 3 === 0;
+    points = [];
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
         const cx = x + 0.5, cy = y + 0.5;
         if (tiles.some((t) => cx > t.l && cx < t.r && cy > t.t && cy < t.b)) continue;
-        const owners = tiles.flatMap((t, i) => {
+        const owners = tiles.filter((t) => {
           const below = cy - t.t;
-          return below >= 0 && below <= REACH * (t.b - t.t) && cx >= t.l - below && cx <= t.r + below ? [i] : [];
+          return below >= 0 && below <= REACH * (t.b - t.t) && cx >= t.l - below && cx <= t.r + below;
         });
         if (!owners.length) continue;
-        // Where peaks overlap they bleed: a dot belongs to one of them, or is a mix dot.
-        const owner = owners[Math.floor(rand() * owners.length)];
-        const isMix = owners.length > 1 && rand() < 0.1 * owners.length;
-        const t = tiles[owner];
+        // Where peaks overlap, the dot follows one of them, so their lines cross and bleed.
+        const t = owners[Math.floor(rand() * owners.length)];
         const below = cy - t.t;
-        const left = cx < (t.l + t.r) / 2;
-        const line = left ? onLine(x + y + 1 - t.l - t.t) : onLine(x - y - t.r + t.t);
+        const line = cx < (t.l + t.r) / 2 ? onLine(x + y + 1 - t.l - t.t) : onLine(x - y - t.r + t.t);
         const foot = 1 - below / (REACH * (t.b - t.t));
         const edge = Math.min(1, Math.min(cx, cols - cx, rows - cy) / EDGE);
-        if (rand() >= (line ? 0.95 * Math.min(1, 0.4 + foot) : 0.04 * foot) * edge) continue;
-        // Fill order: down the slopes from the apex, one row at a time.
-        dots[owner].push({ x, y, dist: Math.max(0, below), jitter: rand(), isMix });
+        if (rand() >= (line ? 0.95 * Math.min(1, 0.45 + foot) : 0.04 * foot) * edge) continue;
+        points.push({ x, y, jitter: rand() });
       }
     }
-    // Fill timing: from the apex down the 45° slopes over FILL ms, with a little jitter
-    // so it reads as dots arriving one by one rather than a wipe.
-    const FILL = 900, JITTER = 140;
-    const group = (d, i) => {
-      const far = Math.max(1, ...d.map((p) => p.dist));
-      return `<g data-i="${i}" style="--dot: var(${COLORS[i]})">` + d.map((p) => {
-        const ms = Math.round((p.dist / far) * FILL + p.jitter * JITTER);
-        return `<rect${p.isMix ? ' class="m"' : ''} x="${p.x + 0.12}" y="${p.y + 0.12}" width="0.76" height="0.76" style="--d:${ms}ms"/>`;
-      }).join('') + '</g>';
-    };
-    band.innerHTML = `<svg viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="none" focusable="false">${dots.map(group).join('')}</svg>`;
-    markPeak();
+    band.innerHTML = `<svg viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="none" focusable="false">`
+      + points.map((p) => `<rect x="${p.x + 0.12}" y="${p.y + 0.12}" width="0.76" height="0.76"/>`).join('')
+      + '</svg>';
+    if (lit !== -1) fill(lit, true);
   };
-  const markPeak = () => band.querySelectorAll('g[data-i]').forEach((g) => g.dataset.active = String(Number(g.dataset.i) === active));
+  // Fill the field with member i's colour, one dot at a time from their portrait outwards.
+  const FILL = 1100, JITTER = 120;
+  const fill = (i, instant = false) => {
+    const svg = band.querySelector('svg');
+    if (!svg) return;
+    lit = i;
+    const t = tiles[i];
+    const dist = points.map((p) => {
+      const cx = p.x + 0.5, cy = p.y + 0.5;
+      return Math.max(t.l - cx, 0, cx - t.r) + Math.max(t.t - cy, 0, cy - t.b);
+    });
+    const far = Math.max(1, ...dist);
+    svg.removeAttribute('data-lit');             // back to grey at once
+    svg.style.setProperty('--dot', `var(${COLORS[i]})`);
+    [...svg.children].forEach((r, k) => r.style.setProperty('--d',
+      instant ? '0ms' : `${Math.round((dist[k] / far) * FILL + points[k].jitter * JITTER)}ms`));
+    void svg.getBoundingClientRect();            // commit the grey before the fill starts
+    svg.setAttribute('data-lit', '');
+  };
   // Tile positions are proportional, so the drawing only changes when the grid size does.
   if (band) {
     drawPeaks();
     new ResizeObserver(drawPeaks).observe(band);
     // First fill when the group is in view.
-    const reveal = () => { active = selected; markPeak(); };
+    const reveal = () => fill(selected);
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         if (entries.some((e) => e.isIntersecting)) { io.disconnect(); reveal(); }
@@ -142,7 +147,7 @@
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
     current.innerHTML = card(TEAM[i], i);
     selected = i;
-    if (band && active !== -1) { active = i; markPeak(); }
+    if (band && lit !== -1) fill(i);
   };
 
   buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
