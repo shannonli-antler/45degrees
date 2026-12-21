@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.3 · Draft · December 2026
+> **Status:** v0.4 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -187,6 +187,7 @@ Also: serif for anything that *names* (page, section, article, quote, big number
 ## 4. Motion **[Provisional]**
 
 - Short and functional: 150ms for colour and state, 200ms for underlines and menus, 400ms for image zoom on hover (≤ 1.03 scale).
+- **Smooth scrolling:** every page uses [Lenis](https://github.com/darkroomengineering/lenis) 1.3.32, loaded from jsDelivr with a subresource-integrity hash and started in `js/site.js` (instance on `window.lenis`). Same-page links (skip link, contents, footnotes, back-refs) glide to their target and stop below the sticky nav (Lenis reads `scroll-padding-top`); when they arrive the URL hash is set, so `:target` styles and keyboard focus behave as with a native jump. Lenis is off under `prefers-reduced-motion: reduce`, and scrolling falls back to native if the script doesn't load. Any element that scrolls on its own (like the Publication sidebar) carries `data-lenis-prevent`.
 - Everything is disabled under `prefers-reduced-motion: reduce`.
 - Weave animations (Flow Through, Loom Sweep, Warp/Weft) are for hero and brand moments only. They are not in the page templates yet.
 
@@ -389,6 +390,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.4 | 2026-12-20 | Lenis smooth scrolling on all pages (§4): script tag before `js/site.js`, Lenis rules in `css/base.css`, anchor handling with nav offset, off under reduced motion, `data-lenis-prevent` on the Publication sidebar. |
 | 0.3 | 2026-12-20 | **Breaking:** aligned with the Red Antler Starter System. Dark mode moves from `data-color-mode="dark"` to `data-theme="dark"` (plus `data-theme="light"`). The default brand also answers to `data-brand="brand-1"`. Mobile breakpoint moves from < 640 to < 768, so 640–767px now gets the mobile layout. Token build (`scripts/build-tokens.py`) updated and `css/tokens.css` regenerated. Fix: `data-brand="brand-2"` didn't change `interactive/primary` because unchanged aliases such as `role/primary` weren't re-declared; the Brand 2 block now emits every variable. |
 | 0.2 | 2026-12-20 | About page. New components: index tag, activity, team explorer. New layout: editorial split grid. About gutter aligned to Institute (48px). About type normalised to system styles. Open decisions 13–18. |
 | 0.1 | 2026-12-20 | First draft. Token pipeline from Figma variables; foundations from Brand Guidelines (Dec 2026); components and templates for News and Publication; UX/a11y standards; governance; 12 open decisions. |
