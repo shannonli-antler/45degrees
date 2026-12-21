@@ -301,7 +301,14 @@
 .team__cluster { position: relative; aspect-ratio: 637 / 668; list-style: none; padding: 0; }
 /* A selected portrait grows 25% from its outer corner (about 8% of the cluster
    width). Shift the group left by that much so it never covers the bio. */
-@media (min-width: 1024px) { .team__cluster { translate: -8% 0; } }
+@media (min-width: 1024px) {
+  /* The bio column is as tall as the longest bio, so on desktop the portraits travel
+     with it: they stay in view while the bio is read, then come to rest at its foot,
+     just above the emergence peaks. */
+  .team__cluster { translate: -8% 0; position: sticky; top: calc(var(--nav-height) + var(--space-manual-12)); }
+  .team { align-items: stretch; }
+  .team__cluster { align-self: start; }
+}
 .team__member { position: absolute; width: 31.7%; aspect-ratio: 1; }
 .team__btn {
   --cut: 18%;
@@ -337,7 +344,7 @@
    Magnetite marks the mix. The selected member's peak is full strength; the
    others drop to 30%, like the inactive portraits.
    -------------------------------------------------------------------------- */
-.emergence { margin-top: var(--space-section-xl); line-height: 0; }
+.emergence { margin-top: var(--space-manual-12); line-height: 0; }
 .emergence svg { display: block; width: 100%; height: auto; }
 .emergence g { transition: opacity 250ms ease; }
 .emergence g[data-i] { opacity: 0.3; }

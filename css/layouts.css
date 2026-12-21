@@ -112,8 +112,8 @@
    taller than the screen, the section grows to fit it. */
 .about-intro {
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-manual-6);
-  box-sizing: content-box;
-  height: calc(100svh - var(--nav-height) - var(--space-manual-1) - var(--space-manual-8));
+  /* Height counts the padding (border-box): the copy ends --space-manual-8 above the fold. */
+  height: calc(100svh - var(--nav-height) - var(--space-manual-8) + var(--space-section-lg));
   min-height: min-content;
   padding-block: var(--space-manual-1) var(--space-section-lg);
 }
