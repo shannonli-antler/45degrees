@@ -298,16 +298,16 @@
    Positions are % of the 637×668 Figma frame, so it scales with its column.
    -------------------------------------------------------------------------- */
 .team { display: grid; grid-template-columns: minmax(0, 637fr) minmax(0, 321fr); gap: var(--space-manual-12); align-items: start; }
-.team__cluster { position: relative; aspect-ratio: 637 / 668; list-style: none; padding: 0; }
+.team__stage { position: relative; aspect-ratio: 637 / 668; }
+.team__cluster { position: absolute; inset: 0; list-style: none; padding: 0; margin: 0; }
 /* A selected portrait grows 25% from its outer corner (about 8% of the cluster
    width). Shift the group left by that much so it never covers the bio. */
 @media (min-width: 1024px) {
   /* The bio column is as tall as the longest bio, so on desktop the portraits travel
      with it: they stay in view while the bio is read, then come to rest at its foot,
-     just above the emergence peaks. */
-  .team__cluster { translate: -8% 0; position: sticky; top: calc(var(--nav-height) + var(--space-manual-12)); }
+     at its foot. */
+  .team__stage { translate: -8% 0; position: sticky; top: calc(var(--nav-height) + var(--space-manual-12)); align-self: start; }
   .team { align-items: stretch; }
-  .team__cluster { align-self: start; }
 }
 .team__member { position: absolute; width: 31.7%; aspect-ratio: 1; }
 .team__btn {
@@ -335,17 +335,18 @@
 .team__bio > * { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--space-manual-6); }
 .team__bio-sizer { visibility: hidden; }
 .team__name { font-size: var(--type-scale-h3); }
-/* The member's colour in the emergence peaks below. */
+/* The member's colour in the emergence peaks. */
 .team__swatch { display: inline-block; width: 0.4em; height: 0.4em; margin-right: 0.4em; vertical-align: 0.12em; }
 
 /* --------------------------------------------------------------------------
-   Emergence peaks — About › Team. One peak per member, rising at 45° on a
-   fixed grid (Rule 45) and bleeding into its neighbours toward the base, where
-   Magnetite marks the mix. The selected member's peak is full strength; the
-   others drop to 30%, like the inactive portraits.
+   Emergence peaks — About › Team. Each portrait is the apex of a peak of dots
+   that falls away at 45° from its top corners on a fixed grid (Rule 45). Peaks
+   overlap and bleed into each other; Magnetite marks the mix. The selected
+   member's peak is full strength; the others drop to 30%, like the portraits.
    -------------------------------------------------------------------------- */
-.emergence { margin-top: var(--space-manual-12); line-height: 0; }
-.emergence svg { display: block; width: 100%; height: auto; }
+/* Extends 12% past the group on the sides and below, so the outer slopes aren't cut off. */
+.emergence { position: absolute; inset: 0 -12% -12% -12%; pointer-events: none; }
+.emergence svg { display: block; width: 100%; height: 100%; }
 .emergence g { transition: opacity 250ms ease; }
 .emergence g[data-i] { opacity: 0.3; }
 .emergence g[data-i][data-active="true"] { opacity: 1; }
@@ -355,5 +356,6 @@
 .team__text p + p { margin-top: 1em; }
 @media (max-width: 1023px) {
   .team { grid-template-columns: minmax(0, 1fr); gap: var(--space-manual-10); }
-  .team__cluster { max-width: 520px; width: 100%; }
+  .team__stage { max-width: 520px; width: 100%; }
+  .emergence { bottom: 0; } /* the bio sits directly below: no overhang there */
 }

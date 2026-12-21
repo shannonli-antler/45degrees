@@ -156,6 +156,6 @@
 @media (max-width: 767px) { .activities { grid-template-columns: minmax(0, 1fr); gap: var(--space-manual-10); } }
 
 /* About · Team -------------------------------------------------------------- */
-.team-section { padding-top: 116px; border-top: var(--border-width-thin) solid var(--border-default); }
+.team-section { padding-block: 116px var(--space-section-xl); border-top: var(--border-width-thin) solid var(--border-default); }
 .team-section h2 { max-width: 232px; }
 @media (max-width: 1023px) { .team-section { padding-top: var(--space-manual-16); } }

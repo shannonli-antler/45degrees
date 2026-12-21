@@ -115,13 +115,15 @@
       <div class="container split">
         <h2 id="team-title" class="t-h3">Exceptional minds working as one</h2>
         <div class="split__wide team">
-          <ul class="team__cluster" role="list" aria-label="Choose a team member" data-team></ul>
+          <div class="team__stage">
+            <!-- Emergence peaks: each portrait is the apex of a 45° peak of dots that
+                 bleeds into its neighbours. Generated in js/about.js; decorative. -->
+            <div class="emergence" data-emergence aria-hidden="true"></div>
+            <ul class="team__cluster" role="list" aria-label="Choose a team member" data-team></ul>
+          </div>
           <div class="team__bio" data-bio></div>
         </div>
       </div>
-      <!-- Emergence peaks: one 45° peak per team member, bleeding together toward the footer.
-           Generated in js/about.js; decorative (the portraits are the control). -->
-      <div class="emergence" data-emergence aria-hidden="true"></div>
     </section>
   </main>
 

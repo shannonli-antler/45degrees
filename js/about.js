@@ -45,10 +45,12 @@
   const current = bio.querySelector('.team__bio-current');
 
   /* ---------- Emergence peaks ----------
-     A fixed grid; each member's peak has its apex at the top and widens by one column
-     per row, so its sides run at exactly 45°. Where peaks overlap, a dot belongs to one
-     of them at random, or to Magnetite (the mix), which grows with depth. Seeded, so the
-     same pattern draws on every visit; redrawn only when the grid size changes. */
+     Drawn behind the portraits on a fixed grid of square cells. Each portrait is the
+     apex of its member's peak: from the portrait's top corners the peak widens by one
+     cell per row, so its sides run at exactly 45°, down to the foot of the group.
+     Where peaks overlap, a dot belongs to one of them at random, or to Magnetite (the
+     mix), more so where more peaks meet. Cells under a portrait stay empty. Seeded, so
+     the same pattern draws on every visit; redrawn only when the grid size changes. */
   const band = document.querySelector('[data-emergence]');
   let active = DEFAULT;
   let drawnCols = 0;
@@ -59,40 +61,60 @@
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   const drawPeaks = () => {
-    const w = band.clientWidth;
-    const cols = w >= 1024 ? 160 : w >= 768 ? 110 : 60;
+    const W = band.clientWidth, H = band.clientHeight;
+    if (!W || !H) return;
+    const cols = W >= 700 ? 100 : W >= 500 ? 80 : 60;
     if (cols === drawnCols) return;
     drawnCols = cols;
-    const rows = Math.round(cols * (cols < 100 ? 0.4 : 0.3)); // taller on phones so the peaks read
-    const span = cols / TEAM.length;
+    const cell = W / cols;
+    const rows = Math.round(H / cell);
+    // Portrait tiles in cell units (unscaled layout boxes), relative to the dot field,
+    // which starts left of the group by the CSS overhang.
+    const dx = list.getBoundingClientRect().left - band.getBoundingClientRect().left;
+    const tiles = [...list.children].map((li) => ({
+      l: (dx + li.offsetLeft) / cell, t: li.offsetTop / cell,
+      r: (dx + li.offsetLeft + li.offsetWidth) / cell, b: (li.offsetTop + li.offsetHeight) / cell,
+    }));
+    // A peak thins out as it falls away from its portrait, gone by REACH tile-heights below
+    // its top; the field's sides and foot dissolve over EDGE cells instead of cutting off.
+    const REACH = 1.6;
+    const EDGE = cols * 0.1;
     const rand = seeded(45);
     const dots = TEAM.map(() => []);
     const mix = [];
     for (let y = 0; y < rows; y++) {
-      const depth = y / rows;
       let prev = -1; // owner of the dot to the left (-1: empty)
       for (let x = 0; x < cols; x++) {
+        const cx = x + 0.5, cy = y + 0.5;
+        if (tiles.some((t) => cx > t.l && cx < t.r && cy > t.t && cy < t.b)) { prev = -1; continue; }
         const owners = [];
-        TEAM.forEach((_, i) => { if (Math.abs(x + 0.5 - (i + 0.5) * span) <= y + 1) owners.push(i); });
+        let strength = 0;
+        tiles.forEach((t, i) => {
+          const below = cy - t.t;
+          const fade = 1 - below / (REACH * (t.b - t.t));
+          if (below >= 0 && fade > 0 && cx >= t.l - below && cx <= t.r + below) { owners.push(i); strength = Math.max(strength, fade); }
+        });
         if (!owners.length) { prev = -1; continue; }
-        // Short horizontal runs, like the woven threads; slightly denser toward the base.
-        const on = prev !== -1 ? rand() < 0.55 : rand() < 0.34 + 0.14 * depth;
+        strength *= Math.min(1, Math.min(cx, cols - cx, rows - cy) / EDGE);
+        // Short horizontal runs, like the woven threads; sparser further from the portraits.
+        const on = rand() < (prev !== -1 ? 0.55 : 0.36) * Math.sqrt(strength);
         if (!on) { prev = -1; continue; }
         let owner;
         if (owners.length === 1) owner = owners[0];
-        else if (rand() < 0.12 + 0.3 * depth) owner = 'mix';
+        else if (rand() < 0.08 * owners.length) owner = 'mix';
         else if (owners.includes(prev) && rand() < 0.6) owner = prev;
         else owner = owners[Math.floor(rand() * owners.length)];
         (owner === 'mix' ? mix : dots[owner]).push(`<rect x="${x + 0.12}" y="${y + 0.12}" width="0.76" height="0.76"/>`);
         prev = owner === 'mix' ? -1 : owner;
       }
     }
-    band.innerHTML = `<svg viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="xMidYMax meet" focusable="false">`
+    band.innerHTML = `<svg viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="none" focusable="false">`
       + dots.map((d, i) => `<g data-i="${i}" style="fill: var(${COLORS[i]})">${d.join('')}</g>`).join('')
       + `<g data-mix style="fill: var(${MIX})">${mix.join('')}</g></svg>`;
     markPeak();
   };
   const markPeak = () => band.querySelectorAll('g[data-i]').forEach((g) => g.dataset.active = String(Number(g.dataset.i) === active));
+  // Tile positions are proportional, so the drawing only changes when the grid size does.
   if (band) { drawPeaks(); new ResizeObserver(drawPeaks).observe(band); }
 
   const show = (i) => {
