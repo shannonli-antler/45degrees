@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.15 · Draft · December 2026
+> **Status:** v0.16 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -237,7 +237,7 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 | Endnotes | Endnotes | `.endnotes`, `.fnref` | `:target` highlight | Two-way links (ref ↔ note); moves after the article below 1024 |
 | Pattern stamp / strip | 45D-xxxx | `.pattern`, `.pattern-strip` | none | `alt=""` and `data-pattern-id` |
 | Index tag | Tag | `.index-tag`, `--highlight` | Cirrus (default) / Pollen (`--highlight`, About principles) | Decorative number (`aria-hidden`). The heading carries "Principle N:" for screen readers. 45° cut. |
-| Bracket | Founding Principles 3 bracket › Principle | `.bracket` | none | The rising rule (vertical, turning 45° up-right) with an index tag at its tip; art, sans subhead, body-lg text inside. |
+| Bracket | Founding Principles 3 bracket › Principle | `.bracket` | none | The rising rule (vertical, turning 45° up-right) with an index tag at its tip; art, sans subhead, body text inside. |
 | Person | Team explore › Person | `.person` | none | Cut-corner portrait (`alt=""`, the name is adjacent), serif name, uppercase caption role. Not interactive. |
 
 **Component rules**
@@ -262,7 +262,7 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 - Every section that appears in Contents needs `id` + `data-section`.
 
 ### 7.3 About (`about.html`)
-1. **Navigation** · 2. **Intro**: rising 45° gradient line, H1 "Ever upwards" on one centred line, eyebrow "Manifesto", centred body ≤ 760px · 3. **Founding Principles**: title in split column 1, then three **brackets** side by side (Pollen index tag at the tip of a rising rule; ant art; subhead; text) · 4. **Team directory**: title in column 1; five discipline columns (Leadership, Research, AI & Quant, Trading, Operations) across columns 2–3, each stepping down 60px from the last · 5. **Footer**.
+1. **Navigation** · 2. **Intro**: rising 45° gradient line, H1 "Ever upwards" on one centred line, eyebrow "Manifesto", centred body ≤ 760px · 3. **Founding Principles**: title in split column 1, then three **brackets** side by side (Pollen index tag at the tip of a rising rule; ant art; subhead; body text) · 4. **Team directory**: title in column 1; five discipline columns (Leadership, Research, AI & Quant, Trading, Operations) across columns 2–3, each stepping down 60px from the last · 5. **Footer**.
 
 - The intro fills the first screen below the nav, so the line, headline and manifesto are all visible on landing. The line art scales down to make room (never below `--space-manual-24`); if the copy alone is taller than the screen, the section grows.
 - Team data lives in `js/about.js`, one array per column. The layout follows the data, so columns can grow unevenly.
@@ -274,7 +274,7 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 |---|---|---|
 | Section titles ("Our Founding Principles", "Exceptional minds…") | `.t-h3`: 24 / 100% / −2% | 24 / 110% / −1% |
 | Principle titles | `.t-subhead`: Sans Medium 24 / 125% / −1% | same |
-| Principle text | `.t-body-lg` 18, `--text-secondary` #737373 | 18 / 125%, #757575 |
+| Principle text | `.t-body` (Body/Base) 16 / 130%, `--text-secondary` #737373 | 16 / 130% (Body/Base), #757575 |
 | Bracket rule | `--color-neutral-400` #ABABAB (same as stat rule) | #AEAEAE |
 | Person name | serif at `--type-scale-body-lg` (18) / 100% / −2% | same |
 | Person role | `--type-scale-caption` (12), `--text-secondary` | **10px**, #595959 |
@@ -397,6 +397,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.16 | 2026-12-21 | About principles: body text moves from 18px to the Body/Base style (16 / 130%), per the updated Figma frame. |
 | 0.15 | 2026-12-21 | About intro: "Ever upwards" is now one centred line, per the updated Figma frame (the stair from v0.2/v0.6 is removed, with its CSS). |
 | 0.14 | 2026-12-21 | About updated to the new Figma design. Principles became 3-up **brackets** (new component; Pollen index-tag variant `.index-tag--highlight`); "Our wider work" removed; the team explorer and emergence peaks replaced by a staggered five-column **person** directory (Figma "Team explore - default"). New type role `.t-subhead`. Removed components: activity, team explorer, emergence peaks (and their CSS/JS/assets). Intro unchanged. Open decisions 13–21 revised. |
 | 0.13 | 2026-12-20 | Emergence peaks matched to the reference: each peak is a speckled 45° triangle running to the field's foot; selecting a member fills only their own triangle with their colour, the rest stays grey. |

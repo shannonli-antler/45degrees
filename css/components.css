@@ -296,7 +296,6 @@
 .bracket__art { display: flex; justify-content: center; padding-bottom: var(--space-manual-6); }
 .bracket__art img { width: min(296px, 80%); }
 .bracket__text { display: flex; flex-direction: column; gap: var(--space-manual-3); padding-left: var(--space-manual-5); }
-.bracket__text p { line-height: 1.25; letter-spacing: -0.01em; }
 
 /* --------------------------------------------------------------------------
    Person — Figma: "Person / …" in "Team explore"
