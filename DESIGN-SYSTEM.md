@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.20 · Draft · December 2026
+> **Status:** v0.21 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -263,12 +263,12 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 - Every section that appears in Contents needs `id` + `data-section`.
 
 ### 7.3 About (`about.html`)
-1. **Navigation** · 2. **Intro**: rising 45° gradient line, H1 "Ever upwards" on one centred line, eyebrow "Manifesto", centred manifesto ≤ 760px (four lines, then the coda "Ever upward.") · 3. **Founding Principles**: title in split column 1, then three **brackets** side by side (Pollen index tag at the tip of a rising rule; ant art; subhead; body text) · 4. **Team module**: eyebrow "Meet the team" + title in column 1, **pinned below the nav on desktop while the directory scrolls past**; five discipline columns (Leadership, Research, AI & Quant, Trading, Operations) across columns 2–3, each stepping down 60px from the last; choosing a person opens the **side panel** with their portrait and bio · 5. **Footer**.
+1. **Navigation** · 2. **Intro**: rising 45° gradient line, H1 "Ever upwards" on one centred line, eyebrow "Manifesto", centred manifesto ≤ 760px (four lines, then the coda "Ever upward.") · 3. **Founding Principles**: title in split column 1, then three **brackets** side by side (Pollen index tag at the tip of a rising rule; ant art; subhead; body text) · 4. **Team module**: eyebrow "Meet the team" + title in column 1, **pinned below the nav on desktop while the directory scrolls past**; five discipline columns (Leadership, Research, AI & Quant, Trading, Operations) across columns 2–3 in a **standard grid** (rows aligned and equal in height; the Figma frames still show columns stepping down 60px); choosing a person opens the **side panel** with their portrait and bio · 5. **Footer**.
 
 - The intro fills the first screen below the nav, so the line, headline and manifesto are all visible on landing. The line art scales down to make room (never below `--space-manual-24`); if the copy alone is taller than the screen, the section grows.
 - Team data lives in `js/about.js`, one array per column. The layout follows the data, so columns can grow unevenly.
 - Each column has a visually hidden heading (its discipline) so screen-reader users can navigate by group.
-- Below 1024px the stagger is removed and the directory reflows to 3 columns (tablet) and 2 (mobile, < 768px); brackets stack to one column.
+- Below 1024px the directory reflows to 3 columns (tablet) and 2 (mobile, < 768px); brackets stack to one column.
 
 **Type normalised to the system on this page** (Figma values in brackets):
 | Element | Now | Figma |
@@ -400,6 +400,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.21 | 2026-12-22 | Team directory: columns no longer step down; standard five-column grid with aligned, equal-height rows and one 40px gap both ways (replaces the 256px pitch from v0.20). |
 | 0.20 | 2026-12-22 | About, matched to the updated Figma frame "About Page" (10847:5909): new titles and copy for the three founding principles; woven colour ant (`ant-emergence.png`) replaces the line-art ant, at 314px; bracket rules end with the text; team directory rows sit on an even 256px pitch on desktop; divider above the team module removed. Closes open decision 15. |
 | 0.19 | 2026-12-21 | Team module: left column (eyebrow + title) stays fixed below the nav on desktop while the directory scrolls; closes open decision 20. |
 | 0.18 | 2026-12-21 | Team person cards: smoother hover — no flash between cards (140ms grace), eased dimming, corner wipe along the 45° cut, + settles in; touch taps no longer dim. |

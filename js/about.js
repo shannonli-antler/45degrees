@@ -1,5 +1,5 @@
 /* 45 Degrees — About page: team module.
-   Figma component "Team module": a staggered directory of person cards
+   Figma component "Team module": a directory grid of person cards
    (states Default / Hover / Selected / Dimmed) and a side panel with the
    selected person's portrait and bio.
 
@@ -42,6 +42,7 @@
   /* ---------- Directory ---------- */
   const grid = document.querySelector('[data-team]');
   let k = 0;
+  grid.style.setProperty('--rows', Math.max(...COLUMNS.map((c) => c.people.length)));
   grid.innerHTML = COLUMNS.map((c, i) => `
     <section class="team-col" aria-labelledby="team-col-${i}">
       <h3 id="team-col-${i}" class="sr-only">${esc(c.group)}</h3>
