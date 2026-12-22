@@ -299,20 +299,28 @@
 
 /* --------------------------------------------------------------------------
    Person card — Figma: "Team / Person card" (Default · Hover · Selected · Dimmed)
-   A button that opens the team side panel. The cut corner ("seed notch")
-   fills with Lagoon on hover/focus/selected; a + appears on hover/focus.
-   While one card is hovered or focused, the others dim to 40%.
+   A button that opens the team side panel.
+   Hover is driven by js/about.js, which sets [data-hot] on the active card and
+   [data-hovering] on the grid. A short grace period keeps the grid dimmed while
+   the pointer crosses the gaps between cards, so moving card to card is one
+   continuous motion instead of a flash back to full brightness.
+   - Dimmed: other cards ease to 40%.
+   - Notch: the Lagoon corner wipes in along the 45° cut, from the tip.
+   - Plus: fades and settles in from the corner.
    -------------------------------------------------------------------------- */
 .person {
   --cut: 25%;
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
   display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-  width: 100%; text-align: left; transition: opacity 200ms ease;
+  width: 100%; text-align: left;
+  transition: opacity 420ms var(--ease-out);
 }
 .person__face { position: relative; display: block; width: 100%; max-width: 152px; aspect-ratio: 1; margin-bottom: 4px; }
-.person__face::before { /* the notch: shows through the cut corner */
+.person__face::before { /* the notch: fills the cut corner */
   content: ""; position: absolute; inset: 0 auto auto 0; width: var(--cut); height: var(--cut);
-  background: var(--palette-lagoon-accent); clip-path: polygon(0 0, 100% 0, 0 100%);
-  opacity: 0; transition: opacity 150ms ease;
+  background: var(--palette-lagoon-accent);
+  clip-path: polygon(0 0, 0 0, 0 0);
+  transition: clip-path 280ms var(--ease-out);
 }
 .person__photo {
   width: 100%; height: 100%; object-fit: cover; background: var(--background-surface-secondary);
@@ -323,19 +331,21 @@
   display: grid; place-items: center;
   background: var(--background-canvas); color: var(--text-primary);
   border: 0.8px solid var(--text-primary);
-  opacity: 0; transition: opacity 150ms ease;
+  opacity: 0; transform: translate(4px, 4px) scale(.9); transform-origin: 100% 100%;
+  transition: opacity 220ms var(--ease-out), transform 280ms var(--ease-out);
 }
 .person__name { font-family: var(--type-family-heading); font-weight: var(--type-weight-heading); font-size: var(--type-scale-body-lg); line-height: 1; letter-spacing: -0.02em; }
 .person__role { font-size: var(--type-scale-caption); line-height: 1.2; text-transform: uppercase; color: var(--text-secondary); }
-/* Hover / focus / selected */
-.person:hover .person__face::before, .person:focus-visible .person__face::before, .person[data-selected] .person__face::before { opacity: 1; }
-.person:hover .person__plus, .person:focus-visible .person__plus { opacity: 1; }
+
+/* Active (hovered or keyboard-focused) and selected */
+.person[data-hot] .person__face::before,
+.person[data-selected] .person__face::before { clip-path: polygon(0 0, 100% 0, 0 100%); }
+.person[data-hot] .person__plus { opacity: 1; transform: none; }
+/* Dimmed */
+[data-team][data-hovering] .person:not([data-hot]) { opacity: 0.4; }
+/* Coming back to full brightness is a touch quicker than dimming */
+[data-team]:not([data-hovering]) .person { transition-duration: 300ms; }
 .person:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
-/* Dimmed: every other card while one is hovered or focused */
-@media (hover: hover) {
-  [data-team]:has(.person:hover) .person:not(:hover) { opacity: 0.4; }
-}
-[data-team]:has(.person:focus-visible) .person:not(:focus-visible) { opacity: 0.4; }
 
 /* --------------------------------------------------------------------------
    Team side panel — Figma: "Team / Side panel"

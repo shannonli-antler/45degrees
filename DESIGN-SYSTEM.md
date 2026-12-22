@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.17 · Draft · December 2026
+> **Status:** v0.18 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -238,7 +238,7 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 | Pattern stamp / strip | 45D-xxxx | `.pattern`, `.pattern-strip` | none | `alt=""` and `data-pattern-id` |
 | Index tag | Tag | `.index-tag`, `--highlight` | Cirrus (default) / Pollen (`--highlight`, About principles) | Decorative number (`aria-hidden`). The heading carries "Principle N:" for screen readers. 45° cut. |
 | Bracket | Founding Principles 3 bracket › Principle | `.bracket` | none | The rising rule (vertical, turning 45° up-right) with an index tag at its tip; art, sans subhead, body text inside. |
-| Person card | Team / Person card (Default · Hover · Selected · Dimmed) | `.person` | hover/focus: cut corner fills Lagoon, + appears, other cards dim to 40% · selected: Lagoon corner while its panel is open | A `<button>` with `aria-haspopup="dialog"`; name and role are its label. Dimming also follows keyboard focus. |
+| Person card | Team / Person card (Default · Hover · Selected · Dimmed) | `.person` | hover/focus: other cards ease to 40% (420ms), the Lagoon corner wipes in along the 45° cut (280ms), the + fades and settles in from its corner · a 140ms grace period keeps the grid dimmed while the pointer crosses between cards · selected: Lagoon corner while its panel is open | A `<button>` with `aria-haspopup="dialog"`; name and role are its label. Dimming follows keyboard focus too, but not touch taps. Motion is off under `prefers-reduced-motion`. |
 | Team side panel | Team / Side panel | `.team-panel` | closed / open (slides in from the right over a 40% `--background-overlay`) | Modal `<dialog>` labelled by the name. Esc, the close button or a click on the overlay closes it; focus goes to the close button on open and back to the card on close. Page scroll (and Lenis) pauses while open. Full-screen below 768px. |
 
 **Component rules**
@@ -400,6 +400,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.18 | 2026-12-21 | Team person cards: smoother hover — no flash between cards (140ms grace), eased dimming, corner wipe along the 45° cut, + settles in; touch taps no longer dim. |
 | 0.17 | 2026-12-21 | About: new manifesto copy; team section becomes the Figma "Team module" — interactive **person cards** (Default/Hover/Selected/Dimmed) that open a **team side panel** (modal dialog) with portrait and bio; "Meet the team" eyebrow. Open decisions 21–23. |
 | 0.16 | 2026-12-21 | About principles: body text moves from 18px to the Body/Base style (16 / 130%), per the updated Figma frame. |
 | 0.15 | 2026-12-21 | About intro: "Ever upwards" is now one centred line, per the updated Figma frame (the stair from v0.2/v0.6 is removed, with its CSS). |

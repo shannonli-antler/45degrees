@@ -60,6 +60,29 @@
     </section>`).join('');
   const cards = [...grid.querySelectorAll('.person')];
 
+  /* ---------- Hover / focus ----------
+     One active card at a time ([data-hot]); the grid carries [data-hovering]
+     so the others dim. Leaving a card waits briefly before un-dimming, so
+     crossing the gap to the next card doesn't flash the grid back to full. */
+  const GRACE = 140; // ms
+  let hot = null, timer = 0;
+  const setHot = (card) => {
+    clearTimeout(timer);
+    if (card === hot) return;
+    hot?.removeAttribute('data-hot');
+    hot = card;
+    card?.setAttribute('data-hot', '');
+    grid.toggleAttribute('data-hovering', !!card);
+  };
+  const release = () => { clearTimeout(timer); timer = setTimeout(() => setHot(null), GRACE); };
+  cards.forEach((c) => {
+    // Mouse and pen only: a tap on touch screens shouldn't leave the grid dimmed.
+    c.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') setHot(c); });
+    c.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') release(); });
+    c.addEventListener('focus', () => { if (c.matches(':focus-visible')) setHot(c); });
+    c.addEventListener('blur', release);
+  });
+
   /* ---------- Side panel ---------- */
   const panel = document.querySelector('[data-team-panel]');
   const name = panel.querySelector('[data-panel-name]');
@@ -82,6 +105,7 @@
 
   panel.addEventListener('close', () => {
     cards.forEach((c) => c.removeAttribute('data-selected'));
+    setHot(null); // clear the hover the click left behind; focus below re-applies it for keyboard users
     window.lenis?.start();
     opener?.focus({ preventScroll: true });
   });
