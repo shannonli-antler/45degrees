@@ -140,6 +140,11 @@
    60px from the last (a 45°-ish rise read right to left). */
 .team-section { padding-block: var(--space-section-xl); border-top: var(--border-width-thin) solid var(--border-default); }
 .team-section__head { display: flex; flex-direction: column; gap: var(--space-manual-6); }
+/* Left fixed, right scrolls: on desktop the heading pins below the nav while
+   the directory scrolls past, and releases when the directory ends. */
+@media (min-width: 1024px) {
+  .team-section__head { position: sticky; top: calc(var(--nav-height) + var(--space-manual-6)); align-self: start; }
+}
 .team-section__title { max-width: 260px; }
 .team-grid { --step: 60px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-manual-10); padding-bottom: calc(var(--step) * 4); }
 .team-col:nth-child(2) { transform: translateY(calc(var(--step) * 1)); }
