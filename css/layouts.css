@@ -126,6 +126,8 @@
 .about-intro__copy { display: flex; flex-direction: column; align-items: center; gap: var(--space-manual-12); max-width: 760px; }
 .about-intro__story { display: flex; flex-direction: column; gap: var(--space-manual-6); }
 .about-intro__story p + p { margin-top: 1.3em; }
+.about-intro__lines p + p { margin-top: 0; }
+.about-intro__lines .about-intro__coda { margin-top: 1.3em; }
 
 /* About · Principles (3-up brackets) ---------------------------------------- */
 .principles { padding-block: var(--space-section-xl); }
@@ -137,6 +139,7 @@
    Five discipline columns across split columns 2–3; each column steps down
    60px from the last (a 45°-ish rise read right to left). */
 .team-section { padding-block: var(--space-section-xl); border-top: var(--border-width-thin) solid var(--border-default); }
+.team-section__head { display: flex; flex-direction: column; gap: var(--space-manual-6); }
 .team-section__title { max-width: 260px; }
 .team-grid { --step: 60px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-manual-10); padding-bottom: calc(var(--step) * 4); }
 .team-col:nth-child(2) { transform: translateY(calc(var(--step) * 1)); }

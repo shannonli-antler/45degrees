@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>About — 45 Degrees</title>
-  <meta name="claude:search" content="Desktop-first web build of the 45 Degrees About page: an 'Ever upwards' headline and manifesto under a rising 45-degree line, three founding principles side by side in rising 45-degree brackets with woven ant illustrations, and a staggered five-column team directory of portraits, names and roles.">
+  <meta name="claude:search" content="Desktop-first web build of the 45 Degrees About page: an Ever upwards headline and manifesto under a rising 45-degree line, three founding principles side by side in rising 45-degree brackets with woven ant illustrations, and a staggered five-column team directory where choosing a person opens a side panel with their portrait and bio.">
   <meta name="description" content="45 Degrees is the institute uniting finance, science and AI to invest in markets with more clarity.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,9 +41,12 @@
         <h1 id="about-title" class="t-h1">Ever upwards</h1>
         <div class="about-intro__story">
           <p class="t-eyebrow">Manifesto</p>
-          <div class="t-body">
-            <p>When two concepts on different axes move in equal measure, the result is a perfect forty-five-degree line. 45 Degrees was named in celebration of this behavior. We believe the most interesting ideas are found when different disciplines, practices, and types of intelligence are given the opportunity to truly work in tandem. We were built from the ground up to create the conditions that make this possible.</p>
-            <p>Like a forty-five-degree line, we move with disciplined, steady conviction. We have high ambitions as investors, learners, and global citizens. And once our trajectory is set, we don’t waver.</p>
+          <div class="t-body about-intro__lines">
+            <p>When two forces moving in equal measure meet, they draw a forty-five-degree line.</p>
+            <p>45 Degrees was named for this behavior, where a collision of ideas, intelligences, and disciplines create a rising path.</p>
+            <p>It’s what happens when artificial intelligence and human intelligence work in tandem. Or when long-held market wisdom can meet cutting-edge technology.</p>
+            <p>When practices work side by side, they create an unstoppable trajectory.</p>
+            <p class="about-intro__coda">Ever upward.</p>
           </div>
         </div>
       </div>
@@ -90,12 +93,31 @@
       </div>
     </section>
 
-    <!-- Module: Team explore (directory) -->
+    <!-- Module: Team (Figma component "Team module": directory + side panel) -->
     <section class="team-section" aria-labelledby="team-title">
       <div class="container split">
-        <h2 id="team-title" class="t-h3 team-section__title">Exceptional minds working as one</h2>
+        <div class="team-section__head">
+          <p class="t-eyebrow">Meet the team</p>
+          <h2 id="team-title" class="t-h3 team-section__title">Exceptional minds working as one</h2>
+        </div>
         <div class="split__wide team-grid" data-team></div>
       </div>
+
+      <!-- Component: Team side panel (modal) -->
+      <dialog class="team-panel" aria-labelledby="team-panel-name" data-team-panel data-lenis-prevent>
+        <div class="team-panel__inner">
+          <div class="team-panel__head">
+            <h2 id="team-panel-name" class="t-h2 team-panel__name" data-panel-name></h2>
+            <button class="team-panel__close cut" type="button" aria-label="Close" data-panel-close>
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.2"/></svg>
+            </button>
+          </div>
+          <div class="team-panel__body">
+            <img class="team-panel__photo cut" src="assets/img/team-portrait.png" alt="" width="207" height="207" data-panel-photo>
+            <div class="team-panel__bio" data-panel-bio></div>
+          </div>
+        </div>
+      </dialog>
     </section>
   </main>
 

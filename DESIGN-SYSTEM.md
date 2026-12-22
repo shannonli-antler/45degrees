@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.16 · Draft · December 2026
+> **Status:** v0.17 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -238,7 +238,8 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 | Pattern stamp / strip | 45D-xxxx | `.pattern`, `.pattern-strip` | none | `alt=""` and `data-pattern-id` |
 | Index tag | Tag | `.index-tag`, `--highlight` | Cirrus (default) / Pollen (`--highlight`, About principles) | Decorative number (`aria-hidden`). The heading carries "Principle N:" for screen readers. 45° cut. |
 | Bracket | Founding Principles 3 bracket › Principle | `.bracket` | none | The rising rule (vertical, turning 45° up-right) with an index tag at its tip; art, sans subhead, body text inside. |
-| Person | Team explore › Person | `.person` | none | Cut-corner portrait (`alt=""`, the name is adjacent), serif name, uppercase caption role. Not interactive. |
+| Person card | Team / Person card (Default · Hover · Selected · Dimmed) | `.person` | hover/focus: cut corner fills Lagoon, + appears, other cards dim to 40% · selected: Lagoon corner while its panel is open | A `<button>` with `aria-haspopup="dialog"`; name and role are its label. Dimming also follows keyboard focus. |
+| Team side panel | Team / Side panel | `.team-panel` | closed / open (slides in from the right over a 40% `--background-overlay`) | Modal `<dialog>` labelled by the name. Esc, the close button or a click on the overlay closes it; focus goes to the close button on open and back to the card on close. Page scroll (and Lenis) pauses while open. Full-screen below 768px. |
 
 **Component rules**
 - A component owns its own spacing *inside*. The layout owns spacing *between* components.
@@ -262,7 +263,7 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 - Every section that appears in Contents needs `id` + `data-section`.
 
 ### 7.3 About (`about.html`)
-1. **Navigation** · 2. **Intro**: rising 45° gradient line, H1 "Ever upwards" on one centred line, eyebrow "Manifesto", centred body ≤ 760px · 3. **Founding Principles**: title in split column 1, then three **brackets** side by side (Pollen index tag at the tip of a rising rule; ant art; subhead; body text) · 4. **Team directory**: title in column 1; five discipline columns (Leadership, Research, AI & Quant, Trading, Operations) across columns 2–3, each stepping down 60px from the last · 5. **Footer**.
+1. **Navigation** · 2. **Intro**: rising 45° gradient line, H1 "Ever upwards" on one centred line, eyebrow "Manifesto", centred manifesto ≤ 760px (four lines, then the coda "Ever upward.") · 3. **Founding Principles**: title in split column 1, then three **brackets** side by side (Pollen index tag at the tip of a rising rule; ant art; subhead; body text) · 4. **Team module**: eyebrow "Meet the team" + title in column 1; five discipline columns (Leadership, Research, AI & Quant, Trading, Operations) across columns 2–3, each stepping down 60px from the last; choosing a person opens the **side panel** with their portrait and bio · 5. **Footer**.
 
 - The intro fills the first screen below the nav, so the line, headline and manifesto are all visible on landing. The line art scales down to make room (never below `--space-manual-24`); if the copy alone is taller than the screen, the section grows.
 - Team data lives in `js/about.js`, one array per column. The layout follows the data, so columns can grow unevenly.
@@ -389,7 +390,9 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 | 18 | **Pollen budget:** the three principle tags are Pollen, so three Pollen elements share one viewport, against §2.3 ("at most one"). | Built as designed. | Brand: relax the rule for index tags, or switch the tags to Cirrus (`.index-tag` default). |
 | 19 | Team role labels are 10px in Figma, below the 12px caption minimum. | Set at 12px (`--type-scale-caption`). | Design: confirm. |
 | 20 | The Team frame is 820px tall, but its columns run to about 1,360px, so Figma crops the last rows. | All 20 people are shown; the section grows to fit. | Design: is the crop intentional (e.g. a scroll/"view all" state)? |
-| 21 | No bios or profile links in the new team design. The click-to-bio explorer and emergence peaks (v0.2–v0.13) were removed to follow it; they remain in git history (commit ea9298c) if wanted back. | Directory is static. | Product: will people link to bio pages? If so, make each person a link. |
+| 21 | Only Scott J. Friedman and Susan Webster Murphy have bios; the other 18 panels read "Bio to come." | Built as designed. | Content: supply bios (and portraits). |
+| 22 | In Figma, 6 cards (bottom row of each column, plus Team Member 19) have no click interaction. | Every card opens a panel, so the directory behaves consistently. | Design: confirm. |
+| 23 | Manifesto copy: the coda reads "Ever upward." while the headline is "Ever upwards"; "a collision of ideas … create a rising path" (verb agreement); "can meet cutting-edge technology". | Built exactly as written. | Content: confirm wording. |
 
 ---
 
@@ -397,6 +400,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.17 | 2026-12-21 | About: new manifesto copy; team section becomes the Figma "Team module" — interactive **person cards** (Default/Hover/Selected/Dimmed) that open a **team side panel** (modal dialog) with portrait and bio; "Meet the team" eyebrow. Open decisions 21–23. |
 | 0.16 | 2026-12-21 | About principles: body text moves from 18px to the Body/Base style (16 / 130%), per the updated Figma frame. |
 | 0.15 | 2026-12-21 | About intro: "Ever upwards" is now one centred line, per the updated Figma frame (the stair from v0.2/v0.6 is removed, with its CSS). |
 | 0.14 | 2026-12-21 | About updated to the new Figma design. Principles became 3-up **brackets** (new component; Pollen index-tag variant `.index-tag--highlight`); "Our wider work" removed; the team explorer and emergence peaks replaced by a staggered five-column **person** directory (Figma "Team explore - default"). New type role `.t-subhead`. Removed components: activity, team explorer, emergence peaks (and their CSS/JS/assets). Intro unchanged. Open decisions 13–21 revised. |
@@ -431,7 +435,7 @@ css/components.css    Components (one block per Figma component)
 css/layouts.css       Page modules and templates
 js/site.js            Shared behaviour (navigation)
 js/news.js            News data, filters, paging
-js/about.js           Team directory data
+js/about.js           Team module: data, person cards, side panel
 js/publication.js     Contents tracking, endnotes placement, donut chart
 tokens/figma-variables.json   Figma variable export (input to the build)
 scripts/build-tokens.py       Token build

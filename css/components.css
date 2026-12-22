@@ -298,11 +298,84 @@
 .bracket__text { display: flex; flex-direction: column; gap: var(--space-manual-3); padding-left: var(--space-manual-5); }
 
 /* --------------------------------------------------------------------------
-   Person — Figma: "Person / …" in "Team explore"
-   Cut-corner portrait, serif name, small uppercase role. Not interactive
-   (no bio in the current design).
+   Person card — Figma: "Team / Person card" (Default · Hover · Selected · Dimmed)
+   A button that opens the team side panel. The cut corner ("seed notch")
+   fills with Lagoon on hover/focus/selected; a + appears on hover/focus.
+   While one card is hovered or focused, the others dim to 40%.
    -------------------------------------------------------------------------- */
-.person { display: flex; flex-direction: column; }
-.person__photo { --cut: 18%; width: 100%; max-width: 152px; aspect-ratio: 1; object-fit: cover; background: var(--background-surface-secondary); }
-.person__name { margin-top: 10px; font-family: var(--type-family-heading); font-weight: var(--type-weight-heading); font-size: var(--type-scale-body-lg); line-height: 1; letter-spacing: -0.02em; }
-.person__role { margin-top: var(--space-manual-2); font-size: var(--type-scale-caption); line-height: 1.2; text-transform: uppercase; color: var(--text-secondary); }
+.person {
+  --cut: 25%;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  width: 100%; text-align: left; transition: opacity 200ms ease;
+}
+.person__face { position: relative; display: block; width: 100%; max-width: 152px; aspect-ratio: 1; margin-bottom: 4px; }
+.person__face::before { /* the notch: shows through the cut corner */
+  content: ""; position: absolute; inset: 0 auto auto 0; width: var(--cut); height: var(--cut);
+  background: var(--palette-lagoon-accent); clip-path: polygon(0 0, 100% 0, 0 100%);
+  opacity: 0; transition: opacity 150ms ease;
+}
+.person__photo {
+  width: 100%; height: 100%; object-fit: cover; background: var(--background-surface-secondary);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.person__plus {
+  position: absolute; right: 0; bottom: 0; width: 28px; height: 28px;
+  display: grid; place-items: center;
+  background: var(--background-canvas); color: var(--text-primary);
+  border: 0.8px solid var(--text-primary);
+  opacity: 0; transition: opacity 150ms ease;
+}
+.person__name { font-family: var(--type-family-heading); font-weight: var(--type-weight-heading); font-size: var(--type-scale-body-lg); line-height: 1; letter-spacing: -0.02em; }
+.person__role { font-size: var(--type-scale-caption); line-height: 1.2; text-transform: uppercase; color: var(--text-secondary); }
+/* Hover / focus / selected */
+.person:hover .person__face::before, .person:focus-visible .person__face::before, .person[data-selected] .person__face::before { opacity: 1; }
+.person:hover .person__plus, .person:focus-visible .person__plus { opacity: 1; }
+.person:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
+/* Dimmed: every other card while one is hovered or focused */
+@media (hover: hover) {
+  [data-team]:has(.person:hover) .person:not(:hover) { opacity: 0.4; }
+}
+[data-team]:has(.person:focus-visible) .person:not(:focus-visible) { opacity: 0.4; }
+
+/* --------------------------------------------------------------------------
+   Team side panel — Figma: "Team / Side panel"
+   A modal <dialog> anchored right: name, close, portrait + bio. Opens over a
+   40% overlay; Esc, the close button or a click on the overlay closes it.
+   Focus returns to the card that opened it.
+   -------------------------------------------------------------------------- */
+.team-panel {
+  position: fixed; inset: 0 0 0 auto; margin: 0;
+  width: min(594px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  padding: 0; border: 0; background: var(--background-canvas); color: var(--text-primary);
+}
+.team-panel::backdrop { background: color-mix(in srgb, var(--background-overlay) 40%, transparent); }
+.team-panel__inner { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-manual-12); display: flex; flex-direction: column; gap: 49px; }
+.team-panel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-manual-6); }
+.team-panel__name { line-height: 1.2; }
+.team-panel__close {
+  --cut: 10px; position: relative; flex: none; width: 38px; height: 38px; display: grid; place-items: center; margin-top: -8px;
+  background: var(--text-primary); color: var(--text-primary); /* black shows only as the 0.8px edge */
+}
+.team-panel__close svg { position: relative; z-index: 1; }
+.team-panel__close::after { /* 1px outline that follows the cut: inner fill inset by 1px */
+  content: ""; position: absolute; inset: 0.8px; background: var(--background-canvas);
+  clip-path: polygon(calc(var(--cut) - 0.4px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 0.4px));
+}
+.team-panel__close:hover::after { background: var(--background-surface-secondary); }
+.team-panel__close:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.team-panel__body { display: flex; gap: var(--space-manual-5); align-items: flex-start; }
+.team-panel__photo { --cut: 40px; width: 207px; height: 207px; flex: none; object-fit: cover; background: var(--color-neutral-400); }
+.team-panel__bio { font-size: var(--type-scale-body); line-height: 1.2; }
+.team-panel__bio p + p { margin-top: 1.2em; }
+@media (prefers-reduced-motion: no-preference) {
+  .team-panel[open] { animation: team-panel-in 320ms cubic-bezier(.2,.7,.2,1); }
+  .team-panel[open]::backdrop { animation: team-backdrop-in 320ms ease; }
+}
+@keyframes team-panel-in { from { transform: translateX(100%); } }
+@keyframes team-backdrop-in { from { opacity: 0; } }
+@media (max-width: 767px) {
+  .team-panel__inner { padding: var(--space-manual-6); gap: var(--space-manual-8); }
+  .team-panel__body { flex-direction: column; }
+  .team-panel__photo { width: 160px; height: 160px; }
+}
+html:has(.team-panel[open]) { overflow: hidden; }
