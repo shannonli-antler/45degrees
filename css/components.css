@@ -280,102 +280,30 @@
   font-variant-numeric: tabular-nums;
   clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
 }
+/* Highlight variant (Pollen) — About principles. Counts toward the Pollen budget. */
+.index-tag--highlight { background: var(--interactive-primary); color: var(--interactive-on-primary); }
 
 /* --------------------------------------------------------------------------
-   Activity — Figma: "Wider work › Activities › Research | Collaboration | Education"
-   Illustration bottom-aligned in a fixed art well, then label + description.
+   Bracket — Figma: "Founding Principles 3 bracket › Principle"
+   The rising rule (as on .stat): a vertical rule that turns 45° up and to
+   the right, with an index tag at its tip. Content sits inside the bracket.
    -------------------------------------------------------------------------- */
-.activity { display: flex; flex-direction: column; gap: var(--space-manual-6); }
-.activity__art { height: 200px; display: flex; align-items: flex-end; }
-.activity__art img { max-height: 100%; width: auto; }
-.activity__title { font-size: var(--type-scale-label); line-height: 1.2; font-weight: var(--type-weight-label); letter-spacing: -0.01em; }
-.activity__desc { font-size: var(--type-scale-body); line-height: 1.2; letter-spacing: -0.01em; color: var(--text-secondary); }
+.bracket { --rise: 65px; position: relative; padding-top: var(--rise); display: flex; flex-direction: column; }
+.bracket::before { content: ""; position: absolute; left: 0; top: var(--rise); bottom: 0; border-left: 1px solid var(--color-neutral-400); }
+.bracket::after { content: ""; position: absolute; left: 0; top: var(--rise); width: calc(var(--rise) * 1.4142); border-top: 1px solid var(--color-neutral-400); transform: rotate(-45deg); transform-origin: 0 0; }
+.bracket__tag { position: absolute; left: calc(var(--rise) + 5px); top: -16px; }
+.bracket__body { display: flex; flex-direction: column; gap: var(--space-manual-6); padding-bottom: var(--space-manual-16); flex: 1; }
+.bracket__art { display: flex; justify-content: center; padding-bottom: var(--space-manual-6); }
+.bracket__art img { width: min(296px, 80%); }
+.bracket__text { display: flex; flex-direction: column; gap: var(--space-manual-3); padding-left: var(--space-manual-5); }
+.bracket__text p { line-height: 1.25; letter-spacing: -0.01em; }
 
 /* --------------------------------------------------------------------------
-   Team explorer — Figma: "Team grid" (variants Active=1…5)
-   Five cut-corner portraits in a fixed constellation. Selecting one scales it
-   ×1.25 from its outer corner (as in the Figma variants) and swaps the bio.
-   Positions are % of the 637×668 Figma frame, so it scales with its column.
+   Person — Figma: "Person / …" in "Team explore"
+   Cut-corner portrait, serif name, small uppercase role. Not interactive
+   (no bio in the current design).
    -------------------------------------------------------------------------- */
-.team { display: grid; grid-template-columns: minmax(0, 637fr) minmax(0, 321fr); gap: var(--space-manual-12); align-items: start; }
-.team__stage { position: relative; aspect-ratio: 637 / 668; }
-.team__cluster { position: absolute; inset: 0; list-style: none; padding: 0; margin: 0; }
-/* A selected portrait grows 25% from its outer corner (about 8% of the cluster
-   width). Shift the group left by that much so it never covers the bio. */
-@media (min-width: 1024px) {
-  /* The left side (title and portrait grid) stays pinned while a long bio scrolls past
-     on the right; once the bio has been read through, everything leaves together.
-     A short bio is pinned with them (it is given the grid's height, so all three let go
-     at the same moment) and never drifts away from the portraits. */
-  .team__stage { translate: -8% 0; }
-  .team { grid-template-columns: minmax(0, 540fr) minmax(0, 420fr); }
-  .team__text { font-size: var(--type-scale-body-sm); }
-  .team-section h2, .team__stage, .team__bio-current {
-    position: sticky; top: calc(var(--nav-height) + var(--space-manual-12)); align-self: start;
-  }
-  .team-section .split {
-    container-type: inline-size;
-    /* portrait grid height, from the split (318/546/432) and team (540/420) column ratios */
-    --team-w: calc((100cqi - 2 * var(--space-gap-2xl)) * 978 / 1296 + var(--space-gap-2xl));
-    --stage-h: calc((var(--team-w) - var(--space-manual-12)) * 540 / 960 * 668 / 637);
-  }
-  .team-section h2, .team__bio-current { min-height: var(--stage-h); }
-}
-.team__member { position: absolute; width: 31.7%; aspect-ratio: 1; }
-.team__btn {
-  --cut: 18%;
-  position: relative; display: block; width: 100%; height: 100%;
-  opacity: 0.3; filter: grayscale(1); transform-origin: var(--origin);
-  transition: transform 350ms cubic-bezier(.2,.7,.2,1), opacity 250ms ease, filter 250ms ease;
-}
-/* The photo carries the 45° corner cut; the notch it leaves fills with the member's
-   colour when they are selected. */
-.team__photo { display: block; width: 100%; height: 100%; background: var(--background-surface-secondary); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
-.team__btn::before {
-  content: ""; position: absolute; inset: 0;
-  background: var(--member-color); clip-path: polygon(0 0, var(--cut) 0, 0 var(--cut));
-  opacity: 0; transition: opacity 150ms ease;
-}
-.team__btn img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
-.team__btn:hover { opacity: 0.6; filter: grayscale(0.5); }
-.team__btn[aria-pressed="true"] { opacity: 1; filter: none; transform: scale(1.25); }
-.team__btn[aria-pressed="true"]::before { opacity: 1; }
-.team__member:has([aria-pressed="true"]) { z-index: 2; }
-.team__btn:focus-visible { outline: none; opacity: 1; filter: none; }
-.team__btn:focus-visible .team__photo { box-shadow: inset 0 0 0 3px var(--border-focus); }
-/* Constellation (x, y as % of frame; transform-origin = the corner that stays put) */
-.team__member:nth-child(1) { left: 5.02%;  top: 64.97%; --origin: 100% 0; }
-.team__member:nth-child(2) { left: 5.02%;  top: 11.98%; --origin: 100% 100%; }
-.team__member:nth-child(3) { left: 36.73%; top: 35.03%; --origin: 50% 50%; }
-.team__member:nth-child(4) { left: 68.29%; top: 4.79%;  --origin: 0 100%; }
-.team__member:nth-child(5) { left: 68.29%; top: 57.49%; --origin: 0 0; }
-/* Every member's bio is rendered into the same grid cell; only the selected one is
-   visible. The box is as tall as the longest bio, so switching never shifts the page. */
-.team__bio { display: grid; align-self: start; }
-.team__bio > * { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--space-manual-6); }
-.team__bio-sizer { visibility: hidden; }
-.team__name { font-size: var(--type-scale-h3); }
-/* The member's colour in the emergence peaks. */
-.team__swatch { display: inline-block; width: 0.4em; height: 0.4em; margin-right: 0.4em; vertical-align: 0.12em; }
-
-/* --------------------------------------------------------------------------
-   Emergence peaks — About › Team. Each portrait is the apex of a peak of dots
-   that falls away at 45° from its top corners on a fixed grid (Rule 45); the
-   peaks' 45° outline is the field's shape. All grey (disabled); the selected
-   member's own peak fills with their colour one dot at a time from the portrait
-   down its slopes (data-on and each dot's --d delay, set in js/about.js).
-   -------------------------------------------------------------------------- */
-/* The field reaches well past the group to the left and below so the outer slopes run
-   out on their own; on the right it stops just past the group, clear of the bio. */
-.emergence { position: absolute; inset: 0 -6% -30% -32%; pointer-events: none; }
-.emergence svg { display: block; width: 100%; height: 100%; }
-.emergence rect { fill: var(--interactive-primary-disabled); }
-.emergence svg[data-lit] rect[data-on] { fill: var(--dot); transition: fill 0s linear var(--d, 0ms); }
-.team__role { font-size: var(--type-scale-body-sm); line-height: 1.2; margin-top: var(--space-manual-2); }
-.team__text { font-size: var(--type-scale-body); line-height: 1.3; letter-spacing: -0.01em; }
-.team__text p + p { margin-top: 1em; }
-@media (max-width: 1023px) {
-  .team { grid-template-columns: minmax(0, 1fr); gap: var(--space-manual-10); }
-  .team__stage { max-width: 520px; width: 100%; }
-  .emergence { inset: 0 -12%; } /* stacked: the bio sits directly below, and the sides stay on screen */
-}
+.person { display: flex; flex-direction: column; }
+.person__photo { --cut: 18%; width: 100%; max-width: 152px; aspect-ratio: 1; object-fit: cover; background: var(--background-surface-secondary); }
+.person__name { margin-top: 10px; font-family: var(--type-family-heading); font-weight: var(--type-weight-heading); font-size: var(--type-scale-body-lg); line-height: 1; letter-spacing: -0.02em; }
+.person__role { margin-top: var(--space-manual-2); font-size: var(--type-scale-caption); line-height: 1.2; text-transform: uppercase; color: var(--text-secondary); }

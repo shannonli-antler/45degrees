@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>About — 45 Degrees</title>
-  <meta name="claude:search" content="Desktop-first web build of the 45 Degrees About page: an 'Ever upwards' manifesto under a rising 45-degree line, three numbered founding principles with woven ant illustrations, the institute's wider work in research, collaboration and education, and an interactive team explorer where choosing a portrait shows that person's bio.">
+  <meta name="claude:search" content="Desktop-first web build of the 45 Degrees About page: an 'Ever upwards' manifesto under a rising 45-degree line, three founding principles side by side in rising 45-degree brackets with woven ant illustrations, and a staggered five-column team directory of portraits, names and roles.">
   <meta name="description" content="45 Degrees is the institute uniting finance, science and AI to invest in markets with more clarity.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,80 +49,52 @@
       </div>
     </section>
 
-    <!-- Module: Founding Principles -->
+    <!-- Module: Founding Principles (3-up bracket) -->
     <section class="principles" aria-labelledby="principles-title">
       <div class="container">
         <div class="split principles__head">
           <h2 id="principles-title" class="t-h3">Our Founding Principles</h2>
         </div>
-        <ol class="principles__list" role="list" style="padding: 0;">
-          <li class="split principle">
-            <div><span class="index-tag" aria-hidden="true">01</span></div>
-            <div class="principle__main">
-              <h3 class="t-h3"><span class="sr-only">Principle 1: </span>The future needs a new shape of firm.</h3>
-              <div class="principle__art"><img src="assets/img/ant-linework.png" alt="" width="296" height="296" loading="lazy"></div>
+        <ol class="principles__grid" role="list">
+          <li class="bracket">
+            <span class="index-tag index-tag--highlight bracket__tag" aria-hidden="true">01</span>
+            <div class="bracket__body">
+              <div class="bracket__art"><img src="assets/img/ant-linework.png" alt="" width="296" height="296" loading="lazy"></div>
+              <div class="bracket__text">
+                <h3 class="t-subhead"><span class="sr-only">Principle 1: </span>The future needs a new shape of firm.</h3>
+                <p class="t-body-lg c-secondary">Instead of retrofitting an old model with new technology, we purpose-built 45 Degrees to unite the best minds and technologies of our time. We need to blur the lines between investor, researcher, engineer, and technology, because the best ideas lie in collaborations and intersections.</p>
+              </div>
             </div>
-            <p class="principle__text">Instead of retrofitting an old model with new technology, we purpose-built 45 Degrees to unite the best minds and technologies of our time. We need to blur the lines between investor, researcher, engineer, and technology, because the best ideas lie in collaborations and intersections.</p>
           </li>
-          <li class="split principle">
-            <div><span class="index-tag" aria-hidden="true">02</span></div>
-            <div class="principle__main">
-              <h3 class="t-h3"><span class="sr-only">Principle 2: </span>Consistency over intensity.</h3>
-              <div class="principle__art"><img src="assets/img/ant-linework.png" alt="" width="296" height="296" loading="lazy"></div>
+          <li class="bracket">
+            <span class="index-tag index-tag--highlight bracket__tag" aria-hidden="true">02</span>
+            <div class="bracket__body">
+              <div class="bracket__art"><img src="assets/img/ant-linework.png" alt="" width="296" height="296" loading="lazy"></div>
+              <div class="bracket__text">
+                <h3 class="t-subhead"><span class="sr-only">Principle 2: </span>Consistency over intensity.</h3>
+                <p class="t-body-lg c-secondary">The best ideas in investing are disarmingly simple. Holding to them when markets get loud is the hard part. 45 Degrees was built for that, with the context and discipline to make steady progress that outlasts dramatic swings.</p>
+              </div>
             </div>
-            <p class="principle__text">The best ideas in investing are disarmingly simple. Holding to them when markets get loud is the hard part. 45 Degrees was built for that, with the context and discipline to make steady progress that outlasts dramatic swings.</p>
           </li>
-          <li class="split principle">
-            <div><span class="index-tag" aria-hidden="true">03</span></div>
-            <div class="principle__main">
-              <h3 class="t-h3"><span class="sr-only">Principle 3: </span>Knowledge should be shared.</h3>
-              <div class="principle__art"><img src="assets/img/ant-linework.png" alt="" width="296" height="296" loading="lazy"></div>
+          <li class="bracket">
+            <span class="index-tag index-tag--highlight bracket__tag" aria-hidden="true">03</span>
+            <div class="bracket__body">
+              <div class="bracket__art"><img src="assets/img/ant-linework.png" alt="" width="296" height="296" loading="lazy"></div>
+              <div class="bracket__text">
+                <h3 class="t-subhead"><span class="sr-only">Principle 3: </span>Knowledge should be shared.</h3>
+                <p class="t-body-lg c-secondary">We publish our research and teach what we learn, because giving back to the fields we draw on is an investment worth making. It keeps us honest, keeps us inspired, and makes the whole field smarter, us included.</p>
+              </div>
             </div>
-            <p class="principle__text">We publish our research and teach what we learn, because giving back to the fields we draw on is an investment worth making. It keeps us honest, keeps us inspired, and makes the whole field smarter, us included.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- Module: Wider work -->
-    <section class="wider" aria-labelledby="wider-title">
-      <div class="container">
-        <div class="split">
-          <h2 id="wider-title" class="t-h3">Our wider work</h2>
-          <p class="split__wide wider__lede">We give our time and capital to science, education, and opportunity, because knowledge should make an impact.</p>
-        </div>
-        <div class="split">
-          <ul class="split__wide activities" role="list">
-            <li class="activity">
-              <div class="activity__art"><img src="assets/img/brain-art.png" alt="" width="220" height="180" loading="lazy"></div>
-              <div><h3 class="activity__title">Research</h3><p class="activity__desc">Exploring the teachings waiting in our world and economies</p></div>
-            </li>
-            <li class="activity">
-              <div class="activity__art"><img src="assets/img/ant-linework.png" alt="" width="201" height="201" loading="lazy"></div>
-              <div><h3 class="activity__title">Collaboration</h3><p class="activity__desc">Sharing our work with leading minds and researchers across fields</p></div>
-            </li>
-            <li class="activity">
-              <div class="activity__art"><img src="assets/img/rocket-art.png" alt="" width="125" height="200" loading="lazy"></div>
-              <div><h3 class="activity__title">Education</h3><p class="activity__desc">Funding schooling for the next, innovative generations of talent</p></div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Module: Team explore -->
+    <!-- Module: Team explore (directory) -->
     <section class="team-section" aria-labelledby="team-title">
       <div class="container split">
-        <h2 id="team-title" class="t-h3">Exceptional minds working as one</h2>
-        <div class="split__wide team">
-          <div class="team__stage">
-            <!-- Emergence peaks: each portrait is the apex of a 45° peak of dots that
-                 bleeds into its neighbours. Generated in js/about.js; decorative. -->
-            <div class="emergence" data-emergence aria-hidden="true"></div>
-            <ul class="team__cluster" role="list" aria-label="Choose a team member" data-team></ul>
-          </div>
-          <div class="team__bio" data-bio></div>
-        </div>
+        <h2 id="team-title" class="t-h3 team-section__title">Exceptional minds working as one</h2>
+        <div class="split__wide team-grid" data-team></div>
       </div>
     </section>
   </main>

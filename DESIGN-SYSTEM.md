@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.13 · Draft · December 2026
+> **Status:** v0.14 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -102,7 +102,7 @@ Don't rotate or mirror the angle, and don't use other angles decoratively.
 | Pollen | `--palette-core-pollen` | `#FFE14D` | Highlighter. Marks what matters most, **sparingly**; each use should carry weight (`--interactive-primary`) |
 
 - No deep blue as a brand colour. It is too expected in the category.
-- **Pollen budget:** at most one Pollen element per viewport. Prefer Cirrus for routine CTAs.
+- **Pollen budget:** at most one Pollen element per viewport. Prefer Cirrus for routine CTAs. **[Provisional]** The About principles break this rule; see §12-18.
 
 **Functional: a colour system built for data.** Seven families (Magnetite, Pearl, Lagoon, Mulberry, Orchid, Pollen, Ember), each with steps `200 / 400 / 600 / Base`, plus `Accent` for chromatic families: 30+ colours. Every swatch is labelled in Figma with the WCAG level it passes for large (L) and small (S) text. **600 steps pass AA only for small text; everything else passes AAA.** Pollen and Ember are reserved for highlighting.
 
@@ -151,6 +151,7 @@ Two voices from one family, **STK Bureau**: the serif for scholarship, the sans 
 | Body Small | `.t-body-sm` | 14 / 14 / 13 | 130% | 0 |
 | Caption | `.t-caption` | 12 / 12 / 11 | 130% | 0 |
 | Eyebrow / filter label | `.t-eyebrow` | 12, uppercase | normal | 0 |
+| Subhead | `.t-subhead` | 24 / 22 / 20, Sans Medium | 125% | −1% |
 | Label / CTA | `.t-label` | 16, Medium | 100% | 0 |
 | Data | `.t-data` | contextual | 100–110% | 0 |
 
@@ -235,10 +236,9 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 | Contents | Sidebar (sticky) | `.toc` | current section | `aria-current="true"` on the active link; `<details>` below 1024 |
 | Endnotes | Endnotes | `.endnotes`, `.fnref` | `:target` highlight | Two-way links (ref ↔ note); moves after the article below 1024 |
 | Pattern stamp / strip | 45D-xxxx | `.pattern`, `.pattern-strip` | none | `alt=""` and `data-pattern-id` |
-| Index tag | Tag (Founding Principles) | `.index-tag` | none | Decorative number (`aria-hidden`). The heading carries "Principle N:" for screen readers. Cirrus fill with the 45° cut. |
-| Activity | Wider work › Activities | `.activity` | none | Art is decorative; label is an `<h3>` |
-| Emergence peaks | (new; after the reference graphic in "[i] 45 Degree Digital Design", node 10847:6193) | `.team__stage`, `.emergence`, `.team__swatch` | all grey (`--interactive-primary-disabled`); the selected member's own peak, its whole 45° triangle, fills with their colour one dot at a time from the portrait down its slopes, over about 1s; first fill when the group scrolls into view; instant under reduced motion | Decorative SVG (`aria-hidden`) drawn behind the portraits; the portraits stay the only control. Each portrait is the apex of a peak: from its top corners the peak widens one cell per row (exactly 45°) all the way to the field's foot, so the peaks overlap towards the bottom like the reference. As in the reference, the inside is an even speckle of dots in short horizontal runs (denser where peaks overlap), so each peak reads as a solid 45° triangle and the field's outline is the peaks' edges, not a box. A dot belongs to every peak it lies in. Desktop: the field reaches 32% past the group on the left and 30% below, only 6% on the right so it stays clear of the bio; stacked layouts: 12% each side, none below. The lit colour matches the notch and the square beside the bio name. Seeded, so the pattern is the same on every visit; cell size is 1/80 (1/64, 1/48 on narrower) of the group width. |
-| Team explorer | Team grid (Active=1…5) | `.team`, `.team__btn`, `.team__photo`, `.team__bio` | inactive 30% and greyscale (disabled feel) / hover 60%, half colour / selected 100%, full colour, scaled ×1.25 from its outer corner, corner notch filled with the member's colour | Portraits are toggle buttons (`aria-pressed`) named "Name, Role". Arrow keys move between them. The bio region is `aria-live`. Bios always show in full (no truncation). Every bio is rendered hidden in the same grid cell, so the bio box is as tall as the longest one and switching members never shifts the page. On desktop the portrait group sits 8% left so a selected portrait never covers the bio, on desktop the title and portrait grid stay pinned while a long bio scrolls past on the right, until it has been read through, then everything leaves together; a short bio is pinned with them (given the grid's height) so it never drifts away. Desktop bio column 540 / 420, small body size. |
+| Index tag | Tag | `.index-tag`, `--highlight` | Cirrus (default) / Pollen (`--highlight`, About principles) | Decorative number (`aria-hidden`). The heading carries "Principle N:" for screen readers. 45° cut. |
+| Bracket | Founding Principles 3 bracket › Principle | `.bracket` | none | The rising rule (vertical, turning 45° up-right) with an index tag at its tip; art, sans subhead, body-lg text inside. |
+| Person | Team explore › Person | `.person` | none | Cut-corner portrait (`alt=""`, the name is adjacent), serif name, uppercase caption role. Not interactive. |
 
 **Component rules**
 - A component owns its own spacing *inside*. The layout owns spacing *between* components.
@@ -262,21 +262,23 @@ Each component lives in `css/components.css` under a header naming its Figma cou
 - Every section that appears in Contents needs `id` + `data-section`.
 
 ### 7.3 About (`about.html`)
-1. **Navigation** · 2. **Intro**: rising 45° gradient line, H1 "Ever upwards" set as a stair (the second word climbs one line up and to the right), eyebrow "Manifesto", centred body ≤ 760px · 3. **Founding Principles** (split grid: index tag │ H3 title + ant art │ text, separated by rules) · 4. **Wider work** (title │ lede; then three activities across columns 2–3) · 5. **Team explore** (title │ constellation of five portraits + bio) · 6. **Footer**.
+1. **Navigation** · 2. **Intro**: rising 45° gradient line, H1 "Ever upwards" set as a stair (the second word climbs one line up and to the right), eyebrow "Manifesto", centred body ≤ 760px · 3. **Founding Principles**: title in split column 1, then three **brackets** side by side (Pollen index tag at the tip of a rising rule; ant art; subhead; text) · 4. **Team directory**: title in column 1; five discipline columns (Leadership, Research, AI & Quant, Trading, Operations) across columns 2–3, each stepping down 60px from the last · 5. **Footer**.
 
 - The intro fills the first screen below the nav, so the line, headline and manifesto are all visible on landing. The line art scales down to make room (never below `--space-manual-24`); if the copy alone is taller than the screen, the section grows.
-- Team data lives in `js/about.js`; replace the placeholder portraits and bios there.
-- On mobile, principles stack as number, title, text, art, so the text stays with its title.
+- Team data lives in `js/about.js`, one array per column. The layout follows the data, so columns can grow unevenly.
+- Each column has a visually hidden heading (its discipline) so screen-reader users can navigate by group.
+- Below 1024px the stagger is removed and the directory reflows to 3 columns (tablet) and 2 (mobile, < 768px); brackets stack to one column.
 
 **Type normalised to the system on this page** (Figma values in brackets):
 | Element | Now | Figma |
 |---|---|---|
-| Section titles ("Our Founding Principles", "Our wider work", "Exceptional minds…") | `.t-h3`: 24 / 100% / −2% | 24 / 110% / −1% |
-| Principle titles | `.t-h3` | 24 / 120% / −1% |
+| Section titles ("Our Founding Principles", "Exceptional minds…") | `.t-h3`: 24 / 100% / −2% | 24 / 110% / −1% |
+| Principle titles | `.t-subhead`: Sans Medium 24 / 125% / −1% | same |
+| Principle text | `.t-body-lg` 18, `--text-secondary` #737373 | 18 / 125%, #757575 |
+| Bracket rule | `--color-neutral-400` #ABABAB (same as stat rule) | #AEAEAE |
+| Person name | serif at `--type-scale-body-lg` (18) / 100% / −2% | same |
+| Person role | `--type-scale-caption` (12), `--text-secondary` | **10px**, #595959 |
 | Manifesto eyebrow | `.t-eyebrow`: tracking 0 | tracking 8% |
-| Principle dividers | `--border-default` #D2D4D8 | #DCDCDC |
-| Activity description | `--text-secondary` #737373 | #757575 |
-| Team bio | 16 / 130% | 16 / 120% |
 
 ---
 
@@ -380,11 +382,14 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 | 11 | Article types. All design cards read "Insights", but filters include White Paper and Podcast. | Sample data mixes types so the filters can be demonstrated. | Content: confirm the taxonomy. |
 | 12 | 45° photo slice treatment isn't on these pages yet. | Documented (§2.2); no component. | Build when photography enters a template. |
 | 13 | Primary nav label: About's Figma frame says "News + Insights"; the Institute frame says "Institute"; the footer says "News & Insights". | All pages use "Institute" in the nav for consistency. | Content: pick one label and use it in nav, footer and page H1. |
-| 14 | About section headings in Figma use 110–120% leading and −1% tracking instead of the H3 style. | Normalised to `.t-h3` (see §7.3). | Design: confirm, or add a "Title / Editorial" text style to Figma. |
-| 15 | About copy edits: principle 1 read "…45 Degrees we purpose-built 45 Degrees…"; "Collaboration" ended mid-sentence ("…researchers across"). | Fixed to "we purpose-built 45 Degrees…" and "…researchers across fields". | Content: confirm final wording. |
-| 16 | Team: all five members share one placeholder portrait, and all bios repeat Scott J. Friedman's. | Scott keeps his bio; the others read "Bio to come.", so no one is shown another person's career. | Content: supply portraits and bios. |
-| 17 | The same ant illustration repeats across all three principles and the Collaboration activity. | Kept as designed. | Design: one Emergence illustration per principle? |
-| 18 | The Team frame holds a statement line positioned outside its bounds (y = 929 in a 900px frame), so it doesn't show in Figma. | Not built. | Design: keep or delete. |
+| 14 | About section headings in Figma use 110% leading and −1% tracking instead of the H3 style. | Normalised to `.t-h3` (see §7.3). | Design: confirm, or add a "Title / Editorial" text style to Figma. |
+| 15 | About copy: principle 1 still reads "…45 Degrees we purpose-built 45 Degrees…" in Figma. | Fixed to "we purpose-built 45 Degrees…". | Content: confirm, and fix in Figma. |
+| 16 | Team: 15 of 20 people are "Team Member NN / Role title", and all share one placeholder portrait. | Built as designed (no on-page "sample" note, per commit 6717b45). | Content: supply names, roles and portraits. |
+| 17 | The same ant illustration repeats across all three principles. | Kept as designed. | Design: one Emergence illustration per principle? |
+| 18 | **Pollen budget:** the three principle tags are Pollen, so three Pollen elements share one viewport, against §2.3 ("at most one"). | Built as designed. | Brand: relax the rule for index tags, or switch the tags to Cirrus (`.index-tag` default). |
+| 19 | Team role labels are 10px in Figma, below the 12px caption minimum. | Set at 12px (`--type-scale-caption`). | Design: confirm. |
+| 20 | The Team frame is 820px tall, but its columns run to about 1,360px, so Figma crops the last rows. | All 20 people are shown; the section grows to fit. | Design: is the crop intentional (e.g. a scroll/"view all" state)? |
+| 21 | No bios or profile links in the new team design. The click-to-bio explorer and emergence peaks (v0.2–v0.13) were removed to follow it; they remain in git history (commit ea9298c) if wanted back. | Directory is static. | Product: will people link to bio pages? If so, make each person a link. |
 
 ---
 
@@ -392,6 +397,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.14 | 2026-12-21 | About updated to the new Figma design. Principles became 3-up **brackets** (new component; Pollen index-tag variant `.index-tag--highlight`); "Our wider work" removed; the team explorer and emergence peaks replaced by a staggered five-column **person** directory (Figma "Team explore - default"). New type role `.t-subhead`. Removed components: activity, team explorer, emergence peaks (and their CSS/JS/assets). Intro unchanged. Open decisions 13–21 revised. |
 | 0.13 | 2026-12-20 | Emergence peaks matched to the reference: each peak is a speckled 45° triangle running to the field's foot; selecting a member fills only their own triangle with their colour, the rest stays grey. |
 | 0.12 | 2026-12-20 | Emergence peaks: the selected member's colour now fills the whole field (no per-member peaks or Magnetite mix), from their portrait outwards in 45° fronts; the field's outline is the peaks' 45° edges, reaching left and below the group but stopping short of the bio. |
 | 0.11 | 2026-12-20 | Team explorer (desktop): title and portrait grid pinned while a long bio scrolls through; short bios pinned with them; all leave together. |
@@ -423,7 +429,7 @@ css/components.css    Components (one block per Figma component)
 css/layouts.css       Page modules and templates
 js/site.js            Shared behaviour (navigation)
 js/news.js            News data, filters, paging
-js/about.js           Team explorer data and behaviour
+js/about.js           Team directory data
 js/publication.js     Contents tracking, endnotes placement, donut chart
 tokens/figma-variables.json   Figma variable export (input to the build)
 scripts/build-tokens.py       Token build
