@@ -138,11 +138,14 @@
 /* About · Team directory ---------------------------------------------------
    Five discipline columns across split columns 2–3; each column steps down
    60px from the last (a 45°-ish rise read right to left). */
-.team-section { padding-block: var(--space-section-xl); border-top: var(--border-width-thin) solid var(--border-default); }
+.team-section { padding-block: var(--space-section-xl); }
 .team-section__head { display: flex; flex-direction: column; gap: var(--space-manual-6); }
 /* Left fixed, right scrolls: on desktop the heading pins below the nav while
    the directory scrolls past, and releases when the directory ends. */
 @media (min-width: 1024px) {
+  /* Even rows, as in Figma: each card starts 256px below the one above, however long its role. */
+  .team-col .team-col__list { gap: 0; }
+  .team-col__list > li { min-height: 256px; padding-bottom: var(--space-manual-2); }
   .team-section__head { position: sticky; top: calc(var(--nav-height) + var(--space-manual-6)); align-self: start; }
 }
 .team-section__title { max-width: 260px; }

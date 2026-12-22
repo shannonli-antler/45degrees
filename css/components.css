@@ -286,15 +286,16 @@
 /* --------------------------------------------------------------------------
    Bracket — Figma: "Founding Principles 3 bracket › Principle"
    The rising rule (as on .stat): a vertical rule that turns 45° up and to
-   the right, with an index tag at its tip. Content sits inside the bracket.
+   the right, with an index tag at its tip. Content sits inside the bracket;
+   the vertical rule ends with the row's text, above the bottom padding.
    -------------------------------------------------------------------------- */
 .bracket { --rise: 65px; position: relative; padding-top: var(--rise); display: flex; flex-direction: column; }
-.bracket::before { content: ""; position: absolute; left: 0; top: var(--rise); bottom: 0; border-left: 1px solid var(--color-neutral-400); }
+.bracket::before { content: ""; position: absolute; left: 0; top: var(--rise); bottom: var(--space-manual-16); border-left: 1px solid var(--color-neutral-400); }
 .bracket::after { content: ""; position: absolute; left: 0; top: var(--rise); width: calc(var(--rise) * 1.4142); border-top: 1px solid var(--color-neutral-400); transform: rotate(-45deg); transform-origin: 0 0; }
 .bracket__tag { position: absolute; left: calc(var(--rise) + 5px); top: -16px; }
 .bracket__body { display: flex; flex-direction: column; gap: var(--space-manual-6); padding-bottom: var(--space-manual-16); flex: 1; }
 .bracket__art { display: flex; justify-content: center; padding-bottom: var(--space-manual-6); }
-.bracket__art img { width: min(296px, 80%); }
+.bracket__art img { width: min(314px, 80%); }
 .bracket__text { display: flex; flex-direction: column; gap: var(--space-manual-3); padding-left: var(--space-manual-5); }
 
 /* --------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 # 45 Degrees — Digital Design System
 
-> **Status:** v0.19 · Draft · December 2026
+> **Status:** v0.20 · Draft · December 2026
 > **Applies to:** 45degrees.com and every page built from it
 > **Source files:** Figma "[i] 45 Degree Digital Design": *Brand Guidelines* page (brand) and *Latest* section (News, Publication Template), *About Page*
 > **This is a living document.** The brand is still evolving. Rules marked **[Provisional]** are expected to change. Check [Open decisions](#12-open-decisions--known-gaps) before treating anything as final.
@@ -384,7 +384,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 | 12 | 45° photo slice treatment isn't on these pages yet. | Documented (§2.2); no component. | Build when photography enters a template. |
 | 13 | Primary nav label: About's Figma frame says "News + Insights"; the Institute frame says "Institute"; the footer says "News & Insights". | All pages use "Institute" in the nav for consistency. | Content: pick one label and use it in nav, footer and page H1. |
 | 14 | About section headings in Figma use 110% leading and −1% tracking instead of the H3 style. | Normalised to `.t-h3` (see §7.3). | Design: confirm, or add a "Title / Editorial" text style to Figma. |
-| 15 | About copy: principle 1 still reads "…45 Degrees we purpose-built 45 Degrees…" in Figma. | Fixed to "we purpose-built 45 Degrees…". | Content: confirm, and fix in Figma. |
+| 15 | About copy: principle 1 grammar. | Resolved: Figma has new copy for all three principles (v0.20). | — |
 | 16 | Team: 15 of 20 people are "Team Member NN / Role title", and all share one placeholder portrait. | Built as designed (no on-page "sample" note, per commit 6717b45). | Content: supply names, roles and portraits. |
 | 17 | The same ant illustration repeats across all three principles. | Kept as designed. | Design: one Emergence illustration per principle? |
 | 18 | **Pollen budget:** the three principle tags are Pollen, so three Pollen elements share one viewport, against §2.3 ("at most one"). | Built as designed. | Brand: relax the rule for index tags, or switch the tags to Cirrus (`.index-tag` default). |
@@ -400,6 +400,7 @@ Target: **WCAG 2.2 AA**. These are requirements, not suggestions.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.20 | 2026-12-22 | About, matched to the updated Figma frame "About Page" (10847:5909): new titles and copy for the three founding principles; woven colour ant (`ant-emergence.png`) replaces the line-art ant, at 314px; bracket rules end with the text; team directory rows sit on an even 256px pitch on desktop; divider above the team module removed. Closes open decision 15. |
 | 0.19 | 2026-12-21 | Team module: left column (eyebrow + title) stays fixed below the nav on desktop while the directory scrolls; closes open decision 20. |
 | 0.18 | 2026-12-21 | Team person cards: smoother hover — no flash between cards (140ms grace), eased dimming, corner wipe along the 45° cut, + settles in; touch taps no longer dim. |
 | 0.17 | 2026-12-21 | About: new manifesto copy; team section becomes the Figma "Team module" — interactive **person cards** (Default/Hover/Selected/Dimmed) that open a **team side panel** (modal dialog) with portrait and bio; "Meet the team" eyebrow. Open decisions 21–23. |
