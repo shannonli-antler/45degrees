@@ -124,12 +124,6 @@
 }
 .about-intro__copy { flex: none; }
 .about-intro__copy { display: flex; flex-direction: column; align-items: center; gap: var(--space-manual-12); max-width: 760px; }
-/* "Ever upwards" climbs: second word sits one line up and to the right. */
-/* Stair: the second word climbs one line up and starts exactly where the first ends.
-   Two auto columns keep the corner true whatever font loads (no em offset). */
-.stair { display: grid; grid-template-columns: auto auto; justify-content: center; }
-.stair span:first-child { grid-row: 2; grid-column: 1; }
-.stair span:last-child { grid-row: 1; grid-column: 2; }
 .about-intro__story { display: flex; flex-direction: column; gap: var(--space-manual-6); }
 .about-intro__story p + p { margin-top: 1.3em; }
 
